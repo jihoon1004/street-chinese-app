@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#C83226" />
+  <meta name="description" content="실제 중국인이 매일 쓰는 표준 북경어(普通话) 길거리 회화 — 듣기·말하기·읽기 실전 학습 앱" />
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="길거리중국어" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <!-- PWA Manifest & Favicon -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+  <!-- Web Fonts (gracefully falls back to system fonts offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <title>길거리 중국어 — 실전 북경어 듣기·말하기·읽기</title>
+  <link rel="stylesheet" href="./css/styles.css?v=5" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- PC Left Sidebar Navigation -->
+    <aside class="sidebar" aria-label="주 메뉴">
+      <div class="sidebar-brand" data-nav="home" role="button" tabindex="0">
+        <div class="brand-mark">说</div>
+        <div class="brand-text">
+          <div class="brand-title">길거리 중국어</div>
+          <div class="brand-sub">표준 북경어 · 普通话</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-nav="home">
+          <span class="nav-icon" aria-hidden="true">🏮</span>
+          <span>상황별 챕터</span>
+        </button>
+        <button class="nav-item" data-nav="review">
+          <span class="nav-icon" aria-hidden="true">🗂️</span>
+          <span>복습 &amp; 약점</span>
+          <span class="nav-badge" id="sidebar-review-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-nav="benchmark">
+          <span class="nav-icon" aria-hidden="true">✨</span>
+          <span>학습법 &amp; 특징</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <span class="nav-icon" aria-hidden="true">⚙️</span>
+          <span>음성 &amp; 설정</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-mini" id="sidebar-streak">
+          <span class="streak-flame">🔥</span>
+          <div>
+            <div class="streak-num">1일 연속</div>
+            <div class="streak-caption">오늘 0문장 완료</div>
+          </div>
+        </div>
+        <button class="btn btn-soft btn-sm install-pwa-btn" id="install-pwa-sidebar" hidden>
+          📲 앱으로 설치
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-column">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-header" id="mobile-header">
+        <button class="icon-btn back-btn" id="header-back-btn" aria-label="뒤로 가기" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="header-title-wrap">
+          <div class="header-title" id="header-title">길거리 중국어</div>
+          <div class="header-subtitle" id="header-subtitle">북경 표준어 · 듣기·말하기·읽기</div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="header-theme-btn" aria-label="다크 모드 전환" title="테마 전환">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Route Content -->
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="모바일 하단 메뉴">
+      <button class="bottom-nav-item active" data-nav="home">
+        <span class="bnav-icon">🏮</span>
+        <span class="bnav-label">챕터</span>
+      </button>
+      <button class="bottom-nav-item" data-nav="review">
+        <span class="bnav-icon">🗂️</span>
+        <span class="bnav-label">복습</span>
+        <span class="bnav-dot" id="bottom-review-dot" hidden></span>
+      </button>
+      <button class="bottom-nav-item" data-nav="benchmark">
+        <span class="bnav-icon">✨</span>
+        <span class="bnav-label">특징</span>
+      </button>
+      <button class="bottom-nav-item" data-nav="settings">
+        <span class="bnav-icon">⚙️</span>
+        <span class="bnav-label">설정</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Word Inspector Popover / Modal -->
+  <div id="word-modal" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="word-modal-title">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <div class="word-modal-hanzi" id="word-modal-title"></div>
+          <div class="word-modal-pinyin" id="word-modal-pinyin"></div>
+        </div>
+        <button class="icon-btn" id="word-modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="word-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js?v=5"></script>
+</body>
+</html>
