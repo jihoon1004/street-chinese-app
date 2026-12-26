@@ -3000,3 +3000,12 @@ button.dwp-word-chip { cursor: pointer; font: inherit; min-height: 36px; }
 .qs-icon { font-size: 1.5rem; }
 .qs-title { font-weight: 800; font-size: 0.92rem; }
 .qs-sub { font-size: 0.72rem; color: var(--text-3); text-align: center; }
+
+/* SRS review */
+.srs-card { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.srs-card:last-child { border-bottom: none; }
+.srs-main { flex: 1; min-width: 0; }
+.srs-hanzi { font-family: var(--font-zh); font-weight: 800; font-size: 1.05rem; }
+.srs-sub { font-size: 0.8rem; color: var(--text-3); }
+.srs-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.srs-actions .btn { min-height: 40px; }

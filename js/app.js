@@ -342,7 +342,7 @@ class StreetChineseApp {
   }
 
   updateChrome() {
-    const reviewCount = store.getReviewIds().length;
+    const reviewCount = store.getReviewIds().length + store.getDueSrs().length;
     const badge = document.getElementById('sidebar-review-badge');
     const dot = document.getElementById('bottom-review-dot');
     if (badge) {
@@ -354,7 +354,7 @@ class StreetChineseApp {
     // Daily routine badge/dot
     const todayKey = getDateKey();
     const routine = store.getDailyRoutine(todayKey);
-    const todayWords = getDailyWords();
+    const todayWords = getDailyWords(new Date(), 5, store.getDailyStartDate());
     const wordsDoneCount = todayWords.filter((w) => routine.wordsDone.includes(w.h)).length;
     const routineDone = (routine.phraseDone ? 1 : 0) + wordsDoneCount;
     const todayTotal = 1 + todayWords.length;
@@ -429,7 +429,7 @@ class StreetChineseApp {
         const daily = getDailyPick(new Date(), store.getDailyStartDate());
         const dp = AUDIO_MANIFEST.phrases[daily.id];
         if (dp) urls.push(dp[sp] || dp.f);
-        for (const w of getDailyWords()) {
+        for (const w of getDailyWords(new Date(), 5, store.getDailyStartDate())) {
           const u = AUDIO_MANIFEST.tokens[w.h];
           if (u) urls.push(u);
         }
@@ -960,6 +960,19 @@ class StreetChineseApp {
     });
 
     document.getElementById('install-pwa-sidebar')?.addEventListener('click', () => this.triggerPwaInstall());
+    document.addEventListener('change', async (e) => {
+      if (e.target.id !== 'import-file' || !e.target.files?.length) return;
+      try {
+        const parsed = JSON.parse(await e.target.files[0].text());
+        if (parsed.app !== 'street-chinese' || !parsed.state) throw new Error('bad file');
+        if (!window.confirm('백업 기록으로 현재 기록을 바꿀까요?')) return;
+        window.localStorage.setItem('street_chinese_v4_state', JSON.stringify(parsed.state));
+        this.showToast('기록을 가져왔습니다. 새로고침합니다…');
+        setTimeout(() => window.location.reload(), 600);
+      } catch {
+        this.showToast('백업 파일을 읽지 못했습니다. 길거리 중국어 백업 파일인지 확인해 주세요.');
+      }
+    });
     document.getElementById('word-modal-close')?.addEventListener('click', () => this.closeWordModal());
     document.getElementById('word-modal')?.addEventListener('click', (e) => {
       if (e.target.id === 'word-modal') this.closeWordModal();
@@ -1123,7 +1136,7 @@ class StreetChineseApp {
       }
       case 'toggle-daily-word': {
         const word = el.dataset.word;
-        const todayWords = getDailyWords();
+        const todayWords = getDailyWords(new Date(), 5, store.getDailyStartDate());
         const res = store.toggleDailyWordDone(word, todayWords, CHAPTERS, getDateKey());
         if (res.allDone && res.memorized) {
           if (res.reward) {
@@ -1375,6 +1388,18 @@ class StreetChineseApp {
         }
         break;
       }
+      case 'srs-known': {
+        const res = store.gradeSrs(el.dataset.key, true);
+        this.showToast(res ? `좋아요! ${res.nextInDays}일 뒤에 다시 만나요 🔁` : '처리했습니다');
+        this.render();
+        break;
+      }
+      case 'srs-again': {
+        store.gradeSrs(el.dataset.key, false);
+        this.showToast('내일 다시 복습해요 🔁');
+        this.render();
+        break;
+      }
       case 'review-filter':
         this.reviewState.filter = el.dataset.filter;
         this.reviewState.cardIdx = 0;
@@ -1412,6 +1437,20 @@ class StreetChineseApp {
         this.render();
         break;
       }
+      case 'export-data': {
+        const payload = JSON.stringify({ app: 'street-chinese', version: 1, exportedAt: new Date().toISOString(), state: store.state }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `길거리중국어-백업-${getDateKey()}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+        this.showToast('백업 파일을 받았습니다 💾');
+        break;
+      }
+      case 'import-data':
+        document.getElementById('import-file')?.click();
+        break;
       case 'reload-app':
         this.showToast('최신 버전으로 새로고침합니다…');
         setTimeout(() => window.location.reload(), 300);

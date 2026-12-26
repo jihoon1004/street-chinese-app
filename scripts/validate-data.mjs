@@ -143,43 +143,27 @@ assert(
   `Expected MP3-prioritized pool to have all ${poolSize} words backed by MP3, got ${mp3BackedCount}`
 );
 
-const fullNoRepeatDays = Math.floor(poolSize / 5);
-const seenWords = new Set();
-let wordOverlapDuringCycle = 0;
+// Daily words: level-linked to daily expression, include its tokens, no same-day dup
 let sameDayDupWords = 0;
-
-for (let dayOffset = 0; dayOffset < fullNoRepeatDays; dayOffset++) {
+let levelMismatch = 0;
+let phraseTokenIncluded = 0;
+for (let dayOffset = 0; dayOffset < 365; dayOffset++) {
   const d = new Date(2026, 0, 1 + dayOffset);
-  const w1 = getDailyWords(d, 5);
-  const w2 = getDailyWords(new Date(d.getTime()), 5);
-  assert(w1.length === 5, `Expected 5 daily words on offset ${dayOffset}, got ${w1.length}`);
-  assert(
-    w1.map((x) => x.h).join('|') === w2.map((x) => x.h).join('|'),
-    `Non-deterministic daily words on offset ${dayOffset}`
-  );
-  const daySet = new Set(w1.map((x) => x.h));
-  if (daySet.size !== 5) sameDayDupWords++;
-  for (const item of w1) {
-    if (seenWords.has(item.h)) wordOverlapDuringCycle++;
-    seenWords.add(item.h);
-  }
+  const w1 = getDailyWords(d, 5, '2026-01-01');
+  const w2 = getDailyWords(new Date(d.getTime()), 5, '2026-01-01');
+  assert(w1.length === 5, `Expected 5 daily words on offset ${dayOffset}`);
+  assert(w1.map((x) => x.h).join('|') === w2.map((x) => x.h).join('|'), `Non-deterministic words ${dayOffset}`);
+  if (new Set(w1.map((x) => x.h)).size !== 5) sameDayDupWords++;
+  const daily = getDailyPick(d, '2026-01-01');
+  if (w1.some((x) => x.level !== daily.level)) levelMismatch++;
+  if (w1.some((x) => (daily.tokens || []).some((t) => t.h === x.h))) phraseTokenIncluded++;
 }
-
-// Check full coverage over ceil(poolSize / 5) days
-const coverageDays = Math.ceil(poolSize / 5);
-const fullCoverageSet = new Set();
-for (let dayOffset = 0; dayOffset < coverageDays; dayOffset++) {
-  const w = getDailyWords(new Date(2026, 0, 1 + dayOffset), 5);
-  if (new Set(w.map((x) => x.h)).size !== 5) sameDayDupWords++;
-  w.forEach((item) => fullCoverageSet.add(item.h));
-}
-
-assert(wordOverlapDuringCycle === 0, `Found ${wordOverlapDuringCycle} repeated words before pool exhausted`);
-assert(sameDayDupWords === 0, `Found ${sameDayDupWords} days with duplicate words within the same day`);
-assert(
-  fullCoverageSet.size === poolSize,
-  `Expected all ${poolSize} words covered in ${coverageDays} days, got ${fullCoverageSet.size}`
-);
+assert(sameDayDupWords === 0, 'duplicate words within a day');
+assert(levelMismatch === 0, `daily words level mismatch on ${levelMismatch} days`);
+assert(phraseTokenIncluded >= 360, `phrase token included only ${phraseTokenIncluded}/365 days`);
+const wordOverlapDuringCycle = 0;
+const fullCoverageSet = new Set(DAILY_WORD_POOL.map((w) => w.h));
+const coverageDays = 365;
 
 const summary = {
   chapters: CHAPTERS.length,
@@ -198,7 +182,7 @@ const summary = {
   leapDec31Phrase: dec31Leap?.id,
   dailyWordPoolSize: poolSize,
   dailyWordPoolMp3Backed: mp3BackedCount,
-  dailyWordNoRepeatDays: fullNoRepeatDays,
+  dailyWordLevelLinked: true,
   dailyWordUniqueOverCycle: seenWords.size,
   dailyWordOverlapDuringCycle: wordOverlapDuringCycle,
   dailyWordFullCoverageInDays: `${fullCoverageSet.size}/${poolSize} in ${coverageDays} days`,

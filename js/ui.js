@@ -327,7 +327,7 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
   const dateLabel = formatKoreanDate(now);
   const dailyIndex = getDailyIndex(now, store.getDailyStartDate());
   const daily = getDailyPick(now, store.getDailyStartDate());
-  const dailyWords = getDailyWords(now, 5);
+  const dailyWords = getDailyWords(now, 5, store.getDailyStartDate());
   const routine = store.getDailyRoutine(todayKey);
   const wordsDoneCount = dailyWords.filter((w) => routine.wordsDone.includes(w.h)).length;
   const routineStepsDone = (routine.phraseDone ? 1 : 0) + wordsDoneCount;
@@ -477,7 +477,7 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
           <button class="quick-start-card" data-nav="review">
             <span class="qs-icon">🗂️</span>
             <span class="qs-title">복습</span>
-            <span class="qs-sub">저장·약점 ${store.getReviewIds().length}개</span>
+            <span class="qs-sub">${store.getDueSrs().length ? `오늘 복습 ${store.getDueSrs().length}개` : `저장·약점 ${store.getReviewIds().length}개`}</span>
           </button>
           <button class="quick-start-card" data-nav="today">
             <span class="qs-icon">☀️</span>
@@ -573,7 +573,7 @@ export function renderTodayView({ wordMask = 'all', revealedWords = [] }) {
   const dateLabel = formatKoreanDate(now);
   const dailyIndex = getDailyIndex(now, store.getDailyStartDate());
   const daily = getDailyPick(now, store.getDailyStartDate());
-  const dailyWords = getDailyWords(now, 5);
+  const dailyWords = getDailyWords(now, 5, store.getDailyStartDate());
   const routine = store.getDailyRoutine(todayKey);
   const toneColors = store.getSetting('toneColors');
   const showKoPron = store.getSetting('showKoPron');
@@ -1545,6 +1545,39 @@ function renderDialogueMode({ chapter, dialogueState }) {
 export function renderReviewView({ filter = 'all', cardIdx = 0, flipped = false }) {
   const weakIds = store.state.weak;
   const bmIds = store.state.bookmarks;
+  const dueSrs = store.getDueSrs();
+  const srsCards = dueSrs.map((item) => {
+    if (item.type === 'p') {
+      const ph = ALL_PHRASES.find((x) => x.id === item.ref);
+      if (!ph) return '';
+      return `<div class="srs-card">
+        <div class="srs-main"><div class="srs-hanzi">${escapeHtml(ph.hanzi)}</div>
+        <div class="srs-sub">${escapeHtml(ph.pinyin)} · ${escapeHtml(ph.meaning)}</div></div>
+        <div class="srs-actions">
+          <button class="btn btn-soft btn-sm" data-action="speak-phrase" data-id="${ph.id}">🔊</button>
+          <button class="btn btn-soft btn-sm" data-action="srs-again" data-key="${escapeHtml(item.key)}">다시</button>
+          <button class="btn btn-jade btn-sm" data-action="srs-known" data-key="${escapeHtml(item.key)}">알아요 ✓</button>
+        </div></div>`;
+    }
+    let tok = null;
+    for (const ph of ALL_PHRASES) { tok = (ph.tokens || []).find((t) => t.h === item.ref); if (tok) break; }
+    if (!tok) return '';
+    return `<div class="srs-card">
+      <div class="srs-main"><div class="srs-hanzi">${escapeHtml(tok.h)}</div>
+      <div class="srs-sub">${escapeHtml(tok.p)} · ${escapeHtml(tok.m)}</div></div>
+      <div class="srs-actions">
+        <button class="btn btn-soft btn-sm" data-action="speak-token" data-token="${escapeHtml(tok.h)}">🔊</button>
+        <button class="btn btn-soft btn-sm" data-action="srs-again" data-key="${escapeHtml(item.key)}">다시</button>
+        <button class="btn btn-jade btn-sm" data-action="srs-known" data-key="${escapeHtml(item.key)}">알아요 ✓</button>
+      </div></div>`;
+  }).join('');
+  const srsSection = `
+      <section class="panel-card srs-section">
+        <div class="panel-header"><h3 class="panel-title">🔁 오늘 복습 (간격반복)</h3>
+        <span class="pill ${dueSrs.length ? 'pill-accent' : 'pill-jade'}">${dueSrs.length ? `${dueSrs.length}개 대기` : '오늘 완료 ✓'}</span></div>
+        <p class="panel-hint">외운 표현·단어가 1일 → 3일 → 7일 → 14일 → 30일 간격으로 다시 나옵니다. ‘알아요’를 누르면 다음 간격으로, ‘다시’를 누르면 내일 다시 나옵니다.</p>
+        ${srsCards || '<div class="empty-state">오늘 복습할 항목이 없습니다. 오늘 루틴을 완료하면 내일부터 여기에 쌓입니다.</div>'}
+      </section>`;
 
   let ids = [];
   if (filter === 'weak') ids = weakIds;
@@ -1563,6 +1596,7 @@ export function renderReviewView({ filter = 'all', cardIdx = 0, flipped = false 
           <p class="section-desc">즐겨찾기한 표현과 듣기·말하기에서 틀린 약점 표현을 집중 복습합니다.</p>
         </div>
       </div>
+      ${srsSection}
 
       <div class="category-chips">
         <button class="chip ${filter === 'all' ? 'active' : ''}" data-action="review-filter" data-filter="all">
@@ -1828,6 +1862,17 @@ export function renderSettingsView({ canInstallPwa }) {
           <button class="switch-btn ${theme === 'dark' ? 'on' : ''}" data-action="toggle-theme" aria-pressed="${theme === 'dark'}">
             <span></span>
           </button>
+        </div>
+      </section>
+
+      <!-- Backup / device transfer -->
+      <section class="panel-card">
+        <div class="panel-header"><h3 class="panel-title">💾 학습 기록 백업 · 기기 이전</h3></div>
+        <p class="panel-hint">기록은 이 기기에만 저장됩니다. 폰을 바꾸기 전에 백업 파일을 받아 두고, 새 기기에서 가져오세요.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" data-action="export-data">백업 파일 받기</button>
+          <button class="btn btn-soft btn-sm" data-action="import-data">백업 가져오기</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden />
         </div>
       </section>
 

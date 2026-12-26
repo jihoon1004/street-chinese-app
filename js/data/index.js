@@ -181,16 +181,31 @@ export function getDailyPick(date = new Date(), startKey = null) {
   return DAILY_PHRASE_POOL[getDailyIndex(date, startKey)];
 }
 
-// Deterministic 5 daily words from DAILY_WORD_POOL with zero repeats until the pool completes a full cycle
-export function getDailyWords(date = new Date(), count = 5) {
-  const poolLen = DAILY_WORD_POOL.length;
-  if (!poolLen) return [];
-  const take = Math.min(count, poolLen);
-  const epochDay = getEpochDay(date);
-  const start = (((epochDay * take) % poolLen) + poolLen) % poolLen;
+// Daily words follow the daily expression's level block (beginner -> intermediate -> advanced).
+// Up to 2 words come from today's expression itself; the rest rotate through that level's pool.
+const WORD_BY_HANZI = new Map(DAILY_WORD_POOL.map((w) => [w.h, w]));
+const WORD_POOLS_BY_LEVEL = {
+  beginner: DAILY_WORD_POOL.filter((w) => w.level === 'beginner'),
+  intermediate: DAILY_WORD_POOL.filter((w) => w.level === 'intermediate'),
+  advanced: DAILY_WORD_POOL.filter((w) => w.level === 'advanced')
+};
+
+export function getDailyWords(date = new Date(), count = 5, startKey = null) {
+  const daily = getDailyPick(date, startKey);
+  const idx = getDailyIndex(date, startKey);
   const words = [];
-  for (let i = 0; i < take; i++) {
-    words.push(DAILY_WORD_POOL[(start + i) % poolLen]);
+  const seen = new Set();
+  for (const tok of daily.tokens || []) {
+    if (words.length >= Math.min(2, count)) break;
+    const w = WORD_BY_HANZI.get(tok.h);
+    if (w && !seen.has(w.h)) { words.push(w); seen.add(w.h); }
+  }
+  const pool = WORD_POOLS_BY_LEVEL[daily.level] || DAILY_WORD_POOL;
+  let cursor = (idx * 3) % pool.length;
+  while (words.length < count && pool.length) {
+    const w = pool[cursor % pool.length];
+    cursor++;
+    if (!seen.has(w.h)) { words.push(w); seen.add(w.h); }
   }
   return words;
 }

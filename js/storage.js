@@ -34,6 +34,7 @@ const DEFAULT_STATE = {
   dailyLog: {}, // { 'YYYY-MM-DD': xp }
   dailyRoutine: {}, // { 'YYYY-MM-DD': { phraseDone, phraseId, phraseXpClaimed, wordsDone, wordsXpClaimed } }
   dailyStartDate: null, // first-use date; daily expression starts at beginner from here
+  srs: {}, // { 'p:<phraseId>'|'w:<hanzi>': { type, ref, stage, due } } spaced repetition
   lastStudy: null, // { chapterId, phraseIndex, mode, updatedAt }
   streak: {
     count: 1,
@@ -86,6 +87,7 @@ class StorageStore {
         settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
         dailyLog: { ...(parsed.dailyLog || {}) },
         dailyRoutine: { ...(parsed.dailyRoutine || {}) },
+        srs: { ...(parsed.srs || {}) },
         unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : []
       };
     } catch {
@@ -291,6 +293,7 @@ class StorageStore {
     const entry = this._ensureDailyRoutine(dateStr);
     entry.phraseDone = !entry.phraseDone;
     entry.phraseId = phraseId || entry.phraseId;
+    if (entry.phraseDone && entry.phraseId) this.scheduleSrs('p', entry.phraseId);
 
     let reward = null;
     if (entry.phraseDone && !entry.phraseXpClaimed) {
@@ -321,6 +324,7 @@ class StorageStore {
     } else {
       entry.wordsDone.push(wordHanzi);
       memorized = true;
+      this.scheduleSrs('w', wordHanzi);
     }
 
     const expectedKeys = todayWords.map((w) => (typeof w === 'string' ? w : w.h));
@@ -348,6 +352,33 @@ class StorageStore {
     };
   }
 
+  // --- Spaced repetition (1/3/7/14/30/60 days) ---
+  scheduleSrs(type, ref) {
+    if (!this.state.srs) this.state.srs = {};
+    const key = `${type}:${ref}`;
+    if (!this.state.srs[key]) {
+      this.state.srs[key] = { type, ref, stage: 0, due: getDateStr(1) };
+      this.save();
+    }
+  }
+
+  gradeSrs(key, known) {
+    const item = this.state.srs?.[key];
+    if (!item) return null;
+    const intervals = [1, 3, 7, 14, 30, 60];
+    item.stage = known ? Math.min(item.stage + 1, intervals.length - 1) : 0;
+    item.due = getDateStr(intervals[item.stage]);
+    this.save();
+    return { ...item, nextInDays: intervals[item.stage] };
+  }
+
+  getDueSrs(dateStr = getDateStr(0)) {
+    return Object.entries(this.state.srs || {})
+      .filter(([, v]) => v.due <= dateStr)
+      .map(([key, v]) => ({ key, ...v }))
+      .sort((a, b) => a.due.localeCompare(b.due));
+  }
+
   recordPractice() {
     return this.awardXp(5);
   }
@@ -365,6 +396,7 @@ class StorageStore {
     } else {
       this.state.mastered.push(phraseId);
       nowMastered = true;
+      this.scheduleSrs('p', phraseId);
       this.removeWeak(phraseId);
       reward = this.awardXp(15, { chapters });
     }
@@ -405,6 +437,7 @@ class StorageStore {
   }
 
   addWeak(phraseId) {
+    this.scheduleSrs('p', phraseId);
     if (!this.state.weak.includes(phraseId)) {
       this.state.weak.push(phraseId);
       this.save();
