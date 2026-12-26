@@ -32,6 +32,10 @@ export function resolveAudioUrl({ phraseId, dialogueKey, tokenText, text, sample
   return null;
 }
 
+export function hasNativeAudio(opts = {}) {
+  return Boolean(resolveAudioUrl(opts));
+}
+
 export function stopSpeaking() {
   if (activeAudio) {
     try {
@@ -56,7 +60,12 @@ function getStrictZhCnVoice() {
     voices.find((v) => {
       const lang = (v.lang || '').toLowerCase().replace('_', '-');
       return lang === 'zh-cn' || lang === 'cmn-hans-cn' || lang === 'zh-hans-cn';
-    }) || null
+    }) ||
+    voices.find((v) => {
+      const lang = (v.lang || '').toLowerCase().replace('_', '-');
+      return lang.startsWith('zh-cn') || lang.startsWith('zh-hans') || lang.startsWith('cmn');
+    }) ||
+    null
   );
 }
 
@@ -107,10 +116,10 @@ export function speakMandarin(input, options = {}) {
     return true;
   }
 
-  const zhVoice = getStrictZhCnVoice();
-  if (zhVoice && opts.text) {
+  if ('speechSynthesis' in window && opts.text) {
+    const zhVoice = getStrictZhCnVoice();
     const utter = new SpeechSynthesisUtterance(opts.text);
-    utter.voice = zhVoice;
+    if (zhVoice) utter.voice = zhVoice;
     utter.lang = 'zh-CN';
     utter.rate = Math.min(1.3, Math.max(0.6, Number(rate) || 1.0));
     utter.onstart = () => onStart && onStart();
@@ -121,7 +130,7 @@ export function speakMandarin(input, options = {}) {
   }
 
   if (onError) {
-    onError('해당 문장의 원어민 음성을 찾을 수 없습니다.');
+    onError('이 기기에서 중국어 음성을 재생할 수 없습니다.');
   }
   return false;
 }

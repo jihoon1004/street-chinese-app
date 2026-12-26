@@ -1,4 +1,4 @@
-import { CHAPTERS, getChapterById, getPhraseById } from './data/index.js';
+import { CHAPTERS, getChapterById, getPhraseById, getDailyWords, getDateKey } from './data/index.js';
 import { store } from './storage.js';
 import {
   speakMandarin,
@@ -12,6 +12,8 @@ import {
 } from './speech.js';
 import {
   renderHomeView,
+  renderTodayView,
+  renderChaptersView,
   renderChapterStudioView,
   renderReviewView,
   renderBenchmarkView,
@@ -55,9 +57,11 @@ function buildPuzzleChunks(phrase) {
 class StreetChineseApp {
   constructor() {
     this.route = 'home';
+    this.previousRoute = 'chapters';
     this.searchQuery = '';
     this.activeLevel = 'all';
     this.activeCategory = '전체';
+    this.todayState = { wordMask: 'all', revealedWords: [] };
 
     this.chapterId = CHAPTERS[0].id;
     this.phraseIndex = 0;
@@ -244,6 +248,9 @@ class StreetChineseApp {
 
   navigate(route, opts = {}) {
     this.stopAllAudioActivities();
+    if (route === 'chapter' && this.route !== 'chapter') {
+      this.previousRoute = this.route;
+    }
     this.route = route;
     if (route === 'chapter') {
       if (opts.chapterId) this.chapterId = opts.chapterId;
@@ -268,6 +275,13 @@ class StreetChineseApp {
       this.reviewState.flipped = false;
     }
     this.render();
+    if (opts.scrollToId) {
+      const target = document.getElementById(opts.scrollToId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -314,6 +328,22 @@ class StreetChineseApp {
     }
     if (dot) dot.hidden = reviewCount === 0;
 
+    // Daily routine badge/dot
+    const todayKey = getDateKey();
+    const routine = store.getDailyRoutine(todayKey);
+    const todayWords = getDailyWords();
+    const wordsDoneCount = todayWords.filter((w) => routine.wordsDone.includes(w.h)).length;
+    const routineDone = (routine.phraseDone ? 1 : 0) + wordsDoneCount;
+    const todayTotal = 1 + todayWords.length;
+    const todayBadge = document.getElementById('sidebar-today-badge');
+    const todayDot = document.getElementById('bottom-today-dot');
+    if (todayBadge) {
+      todayBadge.textContent = routineDone >= todayTotal ? '✓' : `${routineDone}/${todayTotal}`;
+    }
+    if (todayDot) {
+      todayDot.hidden = routineDone >= todayTotal;
+    }
+
     const streakEl = document.getElementById('sidebar-streak');
     if (streakEl) {
       const rank = store.getRankInfo();
@@ -322,7 +352,10 @@ class StreetChineseApp {
       streakEl.querySelector('.streak-caption').textContent = `오늘 ${goal.current}/${goal.goal} XP`;
     }
 
-    const activeTab = this.route === 'chapter' ? 'home' : this.route;
+    let activeTab = this.route;
+    if (this.route === 'chapter') activeTab = 'chapters';
+    else if (this.route === 'benchmark') activeTab = 'settings';
+
     document.querySelectorAll('[data-nav]').forEach((el) => {
       if (el.classList.contains('nav-item') || el.classList.contains('bottom-nav-item')) {
         el.classList.toggle('active', el.dataset.nav === activeTab);
@@ -330,21 +363,32 @@ class StreetChineseApp {
     });
 
     const backBtn = document.getElementById('header-back-btn');
+    const homeBtn = document.getElementById('header-home-btn');
     const titleEl = document.getElementById('header-title');
     const subEl = document.getElementById('header-subtitle');
+
+    if (homeBtn) {
+      homeBtn.hidden = this.route === 'home';
+    }
+
     if (this.route === 'chapter') {
       const ch = this.getCurrentChapter();
       backBtn.hidden = false;
       titleEl.textContent = `${ch.emoji} ${ch.title}`;
       subEl.textContent = `${ch.levelLabel} · 챕터 ${ch.number} · ${store.state.xp} XP`;
+    } else if (this.route === 'benchmark') {
+      backBtn.hidden = false;
+      titleEl.textContent = '학습법 & 특징';
+      subEl.textContent = '길거리 중국어 v6 설계 & 성조 가이드';
     } else {
       backBtn.hidden = true;
       const rank = store.getRankInfo();
       const titles = {
         home: ['길거리 중국어', `Lv.${rank.level} ${rank.title} · ${store.state.xp} XP`],
+        today: ['오늘 루틴', `표현 ${routine.phraseDone ? 1 : 0}/1 · 단어 ${wordsDoneCount}/${todayWords.length}`],
+        chapters: ['상황별 챕터', '초급·중급·고급 24챕터 · 365표현'],
         review: ['복습 & 플래시카드', '저장 및 약점 표현 집중 훈련'],
-        benchmark: ['학습법 & 특징', '기존 앱 벤치마킹 개선 포인트'],
-        settings: ['음성 & 설정', '북경 원어민 화자 · 목표 설정']
+        settings: ['음성 & 설정', '북경어 음성 · 목표 · 앱 특징']
       };
       const [t, s] = titles[this.route] || titles.home;
       titleEl.textContent = t;
@@ -359,6 +403,14 @@ class StreetChineseApp {
 
     if (this.route === 'home') {
       main.innerHTML = renderHomeView({
+        searchQuery: this.searchQuery,
+        activeLevel: this.activeLevel,
+        activeCategory: this.activeCategory
+      });
+    } else if (this.route === 'today') {
+      main.innerHTML = renderTodayView(this.todayState);
+    } else if (this.route === 'chapters') {
+      main.innerHTML = renderChaptersView({
         searchQuery: this.searchQuery,
         activeLevel: this.activeLevel,
         activeCategory: this.activeCategory
@@ -850,7 +902,10 @@ class StreetChineseApp {
       if (this.route === 'settings') this.render();
     });
 
-    document.getElementById('header-back-btn')?.addEventListener('click', () => this.navigate('home'));
+    document.getElementById('header-back-btn')?.addEventListener('click', () => {
+      if (this.route === 'benchmark') this.navigate('settings');
+      else this.navigate(this.previousRoute || 'chapters');
+    });
     document.getElementById('header-theme-btn')?.addEventListener('click', () => {
       const next = store.getSetting('theme') === 'dark' ? 'light' : 'dark';
       store.updateSetting('theme', next);
@@ -988,9 +1043,61 @@ class StreetChineseApp {
         });
         break;
       }
+      case 'open-today-words':
+        this.navigate('today', { scrollToId: 'daily-words-section' });
+        break;
+      case 'toggle-daily-phrase': {
+        const res = store.toggleDailyPhraseDone(el.dataset.id, CHAPTERS, getDateKey());
+        if (res.done) {
+          if (res.reward) {
+            this.showToast('🎉 오늘의 표현 완료! (+20 XP)');
+            this.handleRewardFeedback(res.reward, true);
+          } else {
+            this.showToast('✓ 오늘의 표현 완료! (오늘 XP는 이미 지급됨)');
+          }
+        } else {
+          this.showToast('오늘의 표현 완료 표시를 해제했습니다.');
+        }
+        this.render();
+        break;
+      }
+      case 'set-daily-word-mask':
+        this.todayState.wordMask = el.dataset.mask || 'all';
+        this.todayState.revealedWords = [];
+        this.render();
+        break;
+      case 'flip-daily-word': {
+        const w = el.dataset.word;
+        if (!w) break;
+        const idx = this.todayState.revealedWords.indexOf(w);
+        if (idx >= 0) this.todayState.revealedWords.splice(idx, 1);
+        else this.todayState.revealedWords.push(w);
+        this.render();
+        break;
+      }
+      case 'toggle-daily-word': {
+        const word = el.dataset.word;
+        const todayWords = getDailyWords();
+        const res = store.toggleDailyWordDone(word, todayWords, CHAPTERS, getDateKey());
+        if (res.allDone && res.memorized) {
+          if (res.reward) {
+            this.showToast('🎉 오늘 단어 5개 모두 암기 완료! (+25 XP)');
+            this.handleRewardFeedback(res.reward, true);
+          } else {
+            this.showToast('✓ 오늘 단어 5개 완료! (오늘 XP는 이미 지급됨)');
+          }
+        } else if (res.memorized) {
+          this.showToast(`✓ 외웠어요 (${res.doneCount}/${res.total})`);
+        } else {
+          this.showToast(`체크 해제 (${res.doneCount}/${res.total})`);
+        }
+        this.render();
+        break;
+      }
       case 'speak-token':
         this.playAudio({
           tokenText: el.dataset.token,
+          text: el.dataset.token,
           rate: el.dataset.rate ? Number(el.dataset.rate) : 0.9
         });
         break;

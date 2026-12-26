@@ -1,6 +1,19 @@
-import { CHAPTERS, LEVELS, CATEGORIES, ALL_PHRASES, BENCHMARK_IMPROVEMENTS, getDailyPick, getChapterById } from './data/index.js';
+import {
+  CHAPTERS,
+  LEVELS,
+  CATEGORIES,
+  ALL_PHRASES,
+  BENCHMARK_IMPROVEMENTS,
+  DAILY_WORD_POOL,
+  getDailyPick,
+  getDailyWords,
+  getDateKey,
+  formatKoreanDate,
+  getDayOfYear,
+  getChapterById
+} from './data/index.js';
 import { store, ACHIEVEMENT_DEFS } from './storage.js';
-import { isSpeechRecognitionSupported, WavSpeechCapture, VoiceCompareRecorder } from './speech.js';
+import { isSpeechRecognitionSupported, WavSpeechCapture, VoiceCompareRecorder, hasNativeAudio } from './speech.js';
 
 export function escapeHtml(str = '') {
   return String(str)
@@ -85,25 +98,28 @@ function renderMiniRing(percent, size = 68, strokeWidth = 7, color = 'var(--jade
   `;
 }
 
-export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCategory = '전체' }) {
-  const daily = getDailyPick();
+function renderToneColoredToken(token, useToneColors) {
+  if (!useToneColors || !token || !token.h) {
+    return escapeHtml(token?.h || '');
+  }
+  return Array.from(token.h)
+    .map((ch, i) => {
+      const tone = token.t && token.t[i] !== undefined ? token.t[i] : 0;
+      return `<span class="tone-char tone-c-${tone}">${escapeHtml(ch)}</span>`;
+    })
+    .join('');
+}
+
+function renderChapterExplorerSection({
+  searchQuery = '',
+  activeLevel = 'all',
+  activeCategory = '전체',
+  compactHome = false
+}) {
   const totalChapters = CHAPTERS.length;
   const totalPhrases = ALL_PHRASES.length;
-  const masteredCount = store.state.mastered.length;
-  const overallPercent = Math.round((masteredCount / totalPhrases) * 100);
-  const { count: streakCount } = store.state.streak;
-  const speaker = store.getSetting('speaker');
-
-  const rank = store.getRankInfo();
-  const dailyGoal = store.getDailyGoalInfo();
-  const weekly = store.getWeeklyActivity();
-  const maxWeekXp = Math.max(dailyGoal.goal, ...weekly.map((w) => w.xp), 50);
-  const lastStudy = store.state.lastStudy;
-  const lastChapter = lastStudy ? getChapterById(lastStudy.chapterId) : null;
-  const lastPhrase = lastChapter ? lastChapter.phrases[lastStudy.phraseIndex] || lastChapter.phrases[0] : null;
-  const lastProg = lastChapter ? store.getChapterProgress(lastChapter) : null;
-
   const q = searchQuery.trim().toLowerCase();
+
   const filteredChapters = CHAPTERS.filter((ch) => {
     const lvlOk = activeLevel === 'all' || ch.level === activeLevel;
     const catOk = activeCategory === '전체' || ch.category === activeCategory;
@@ -137,134 +153,19 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
       }).slice(0, 6)
     : [];
 
+  const isFiltered = Boolean(q || activeLevel !== 'all' || activeCategory !== '전체');
+  const displayedChapters = compactHome && !isFiltered ? filteredChapters.slice(0, 6) : filteredChapters;
   const activeLevelObj = LEVELS.find((l) => l.id === activeLevel) || LEVELS[0];
-  const unlockedSet = new Set(store.state.unlockedBadges || []);
 
   return `
-    <div class="page-wrap home-page fade-in">
-      ${
-        lastChapter && lastPhrase
-          ? `
-        <!-- Continue Learning Smart Banner -->
-        <section class="continue-banner" data-action="continue-study" role="button" tabindex="0">
-          <div class="continue-left">
-            <div class="continue-kicker">⚡ 방금 학습하던 곳에서 바로 이어하기</div>
-            <div class="continue-title">
-              <span>${lastChapter.emoji} ${escapeHtml(lastChapter.title)}</span>
-              ${renderLevelBadge(lastChapter.level, lastChapter.levelLabel)}
-            </div>
-            <div class="continue-phrase">
-              #${(lastStudy.phraseIndex || 0) + 1} · <span class="zh-inline">${escapeHtml(lastPhrase.hanzi)}</span> — ${escapeHtml(lastPhrase.meaning)}
-            </div>
-          </div>
-          <div class="continue-right">
-            <div class="continue-prog-pill">${lastProg.done}/${lastProg.total} 완료</div>
-            <span class="btn btn-primary btn-sm">이어서 하기 →</span>
-          </div>
-        </section>
-      `
-          : ''
-      }
-
-      <!-- Hero Grid: Daily Pick + Gamified Progress Dashboard -->
-      <section class="hero-grid">
-        <div class="hero-card daily-card">
-          <div class="daily-top">
-            <span class="pill pill-accent">☀️ 오늘의 길거리 북경어</span>
-            <div class="daily-tags">
-              ${renderLevelBadge(daily.level, daily.levelLabel)}
-              <span class="daily-chapter-tag">${daily.chapterEmoji} ${escapeHtml(daily.chapterTitle)}</span>
-            </div>
-          </div>
-          <div class="daily-hanzi">${renderToneColoredHanzi(daily, store.getSetting('toneColors'))}</div>
-          <div class="daily-pinyin">${escapeHtml(daily.pinyin)}</div>
-          <div class="daily-meaning">${escapeHtml(daily.meaning)}</div>
-          <div class="daily-actions">
-            <button class="btn btn-primary" data-action="speak-phrase" data-id="${daily.id}">
-              🔊 북경 원어민 듣기
-            </button>
-            <button class="btn btn-outline" data-action="open-phrase" data-chapter="${daily.chapterId}" data-phrase="${daily.id}">
-              이 표현 배우기 →
-            </button>
-          </div>
-        </div>
-
-        <div class="hero-card stats-card">
-          <div class="stats-header">
-            <div class="rank-pill-head">
-              <span class="rank-emoji">${rank.emoji}</span>
-              <div>
-                <div class="stats-title">Lv.${rank.level} ${escapeHtml(rank.title)}</div>
-                <div class="rank-sub">${rank.xp} XP ${rank.nextRank ? `· 다음 등급까지 ${rank.xpNeeded} XP` : '· 최고 등급 달성!'}</div>
-              </div>
-            </div>
-            <span class="pill pill-jade">🔥 ${streakCount}일</span>
-          </div>
-
-          <div class="goal-dashboard-row">
-            ${renderMiniRing(dailyGoal.percent, 72, 7, dailyGoal.completed ? 'var(--jade)' : 'var(--accent)')}
-            <div class="goal-meta">
-              <div class="goal-title">${dailyGoal.completed ? '🎉 오늘의 목표 달성!' : '🎯 오늘의 학습 목표'}</div>
-              <div class="goal-numbers"><strong>${dailyGoal.current}</strong> / ${dailyGoal.goal} XP</div>
-              <div class="goal-sub">마스터 ${masteredCount}/${totalPhrases} (${overallPercent}%) · 복습 ${store.getReviewIds().length}개</div>
-            </div>
-          </div>
-
-          <!-- 7-Day Activity Mini Chart -->
-          <div class="weekly-chart" aria-label="최근 7일 학습량">
-            ${weekly
-              .map((day) => {
-                const h = Math.max(8, Math.round((day.xp / maxWeekXp) * 100));
-                return `
-                  <div class="wk-col ${day.isToday ? 'today' : ''}" title="${day.dateStr}: ${day.xp} XP">
-                    <div class="wk-bar-wrap">
-                      <div class="wk-bar ${day.xp >= dailyGoal.goal ? 'goal-hit' : ''}" style="height:${h}%"></div>
-                    </div>
-                    <span class="wk-label">${day.label}</span>
-                  </div>
-                `;
-              })
-              .join('')}
-          </div>
-
-          <div class="quick-start-row">
-            <button class="btn btn-soft btn-sm" data-nav="review">🗂️ 복습 카드</button>
-            <button class="btn btn-soft btn-sm" data-action="toggle-speaker">
-              ${speaker === 'f' ? '👩 여성 (샤오샤오)' : '👨 남성 (윤시)'}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Achievement Badges Showcase -->
-      <section class="achievements-strip">
-        <div class="ach-header">
-          <span class="ach-title">🏅 나의 학습 업적 (${unlockedSet.size}/${ACHIEVEMENT_DEFS.length})</span>
-          <span class="ach-hint">표현 마스터 · 말하기 90%+ · 3연속 콤보로 배지를 모아 보세요</span>
-        </div>
-        <div class="ach-list">
-          ${ACHIEVEMENT_DEFS.map((b) => {
-            const on = unlockedSet.has(b.id);
-            return `
-              <div class="ach-chip ${on ? 'unlocked' : 'locked'}" title="${escapeHtml(b.desc)}">
-                <span class="ach-emoji">${b.emoji}</span>
-                <div class="ach-txt">
-                  <strong>${escapeHtml(b.title)}</strong>
-                  <span>${escapeHtml(b.desc)}</span>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </section>
-
       <!-- Level Selector: 초급 · 중급 · 고급 -->
       <section class="level-section">
         <div class="section-header">
           <div>
-            <h2 class="section-title">🎯 수준별 단계 선택 (초급 · 중급 · 고급)</h2>
+            <h2 class="section-title">${compactHome ? '🏮 챕터 탐색 (초급 · 중급 · 고급)' : '🎯 수준별 단계 선택 (초급 · 중급 · 고급)'}</h2>
             <p class="section-desc">${escapeHtml(activeLevelObj.desc)}</p>
           </div>
+          ${compactHome ? `<button class="btn btn-soft btn-sm" data-nav="chapters">전체 ${totalChapters}챕터 →</button>` : ''}
         </div>
         <div class="level-grid" role="tablist" aria-label="학습 난이도 선택">
           ${LEVELS.map((lvl) => {
@@ -302,7 +203,7 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
             type="search"
             id="chapter-search-input"
             class="search-input"
-            placeholder="상황·키워드 검색 (예: 학교, 병원, 주식, 백화점, 마트, 공항, 버스, 렌트카, 회의, 미팅)"
+            placeholder="상황·키워드 검색 (예: 예약, 환불, 카페, 병원, 주식, 공항, 호텔)"
             value="${escapeHtml(searchQuery)}"
             autocomplete="off"
           />
@@ -351,17 +252,23 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
       <section class="chapters-section">
         <div class="section-header">
           <div>
-            <h2 class="section-title">${activeLevel === 'all' ? `생활 고빈도 상황별 챕터 (${totalChapters})` : `${activeLevelObj.emoji} ${activeLevelObj.label} 챕터`}</h2>
-            <p class="section-desc">실제 북경 원어민 스튜디오 음성(여성·남성) 수록 · 듣기·말하기·읽기 통합</p>
+            <h2 class="section-title">${
+              compactHome && !isFiltered
+                ? '생활 고빈도 추천 챕터'
+                : activeLevel === 'all'
+                ? `생활 고빈도 상황별 챕터 (${totalChapters})`
+                : `${activeLevelObj.emoji} ${activeLevelObj.label} 챕터`
+            }</h2>
+            <p class="section-desc">24챕터 365표현 · 전 표현 여성·남성 원어민 MP3 수록</p>
           </div>
           <span class="chapter-count-pill">${filteredChapters.length}개 챕터</span>
         </div>
 
         ${
-          filteredChapters.length
+          displayedChapters.length
             ? `
           <div class="chapter-grid">
-            ${filteredChapters
+            ${displayedChapters
               .map((ch) => {
                 const prog = store.getChapterProgress(ch);
                 const isDone = prog.done === prog.total && prog.total > 0;
@@ -393,10 +300,418 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
               })
               .join('')}
           </div>
+          ${
+            compactHome && !isFiltered && filteredChapters.length > displayedChapters.length
+              ? `
+            <div class="see-all-chapters-wrap">
+              <button class="btn btn-outline btn-block" data-nav="chapters">
+                🏮 전체 ${totalChapters}개 챕터 (${totalPhrases}표현) 모두 보기 →
+              </button>
+            </div>
+          `
+              : ''
+          }
         `
             : `<div class="empty-state">선택한 레벨/카테고리에 맞는 챕터가 없습니다. 필터를 변경해 보세요!</div>`
         }
       </section>
+  `;
+}
+
+export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCategory = '전체' }) {
+  const now = new Date();
+  const todayKey = getDateKey(now);
+  const dateLabel = formatKoreanDate(now);
+  const dayOfYear = getDayOfYear(now);
+  const daily = getDailyPick(now);
+  const dailyWords = getDailyWords(now, 5);
+  const routine = store.getDailyRoutine(todayKey);
+  const wordsDoneCount = dailyWords.filter((w) => routine.wordsDone.includes(w.h)).length;
+  const routineStepsDone = (routine.phraseDone ? 1 : 0) + wordsDoneCount;
+  const routinePercent = Math.round((routineStepsDone / 6) * 100);
+  const routineComplete = routine.phraseDone && wordsDoneCount >= dailyWords.length;
+
+  const totalPhrases = ALL_PHRASES.length;
+  const masteredCount = store.state.mastered.length;
+  const overallPercent = Math.round((masteredCount / totalPhrases) * 100);
+  const { count: streakCount } = store.state.streak;
+  const speaker = store.getSetting('speaker');
+  const toneColors = store.getSetting('toneColors');
+  const dailyHasMp3 = hasNativeAudio({ phraseId: daily.id, speaker });
+
+  const rank = store.getRankInfo();
+  const dailyGoal = store.getDailyGoalInfo();
+  const weekly = store.getWeeklyActivity();
+  const maxWeekXp = Math.max(dailyGoal.goal, ...weekly.map((w) => w.xp), 50);
+  const lastStudy = store.state.lastStudy;
+  const lastChapter = lastStudy ? getChapterById(lastStudy.chapterId) : null;
+  const lastPhrase = lastChapter ? lastChapter.phrases[lastStudy.phraseIndex] || lastChapter.phrases[0] : null;
+  const lastProg = lastChapter ? store.getChapterProgress(lastChapter) : null;
+  const unlockedSet = new Set(store.state.unlockedBadges || []);
+
+  return `
+    <div class="page-wrap home-page fade-in">
+      <!-- 1. Today's Routine (Daily Expression 1 + Daily Words 5) -->
+      <section class="routine-shell">
+        <div class="routine-head">
+          <div>
+            <div class="routine-date-line">📅 ${escapeHtml(dateLabel)} · <strong>Day ${Math.min(dayOfYear, 365)}/365</strong></div>
+            <h2 class="routine-heading">☀️ 오늘 루틴</h2>
+          </div>
+          <span class="pill ${routineComplete ? 'pill-jade' : 'pill-accent'}">
+            ${routineComplete ? '🎉 오늘 루틴 완료!' : `표현 ${routine.phraseDone ? 1 : 0}/1 · 단어 ${wordsDoneCount}/${dailyWords.length}`}
+          </span>
+        </div>
+
+        <div class="progress-bar thin">
+          <div class="progress-fill ${routineComplete ? 'fill-jade' : ''}" style="width:${routinePercent}%"></div>
+        </div>
+
+        <div class="routine-grid">
+          <!-- Daily Expression Card -->
+          <div class="hero-card daily-card ${routine.phraseDone ? 'card-done' : ''}">
+            <div class="daily-top">
+              <span class="pill pill-accent">☀️ 오늘의 표현 (1/1)</span>
+              <div class="daily-tags">
+                ${renderLevelBadge(daily.level, daily.levelLabel)}
+                <span class="daily-chapter-tag">${daily.chapterEmoji} ${escapeHtml(daily.chapterTitle)}</span>
+              </div>
+            </div>
+            <div class="daily-hanzi">${renderToneColoredHanzi(daily, toneColors)}</div>
+            <div class="daily-pinyin">${escapeHtml(daily.pinyin)}</div>
+            <div class="daily-meaning">${escapeHtml(daily.meaning)}</div>
+            <div class="daily-audio-note">
+              ${dailyHasMp3 ? '🎙️ 북경 원어민 MP3' : '🔊 기기 중국어(zh-CN) 음성'}
+            </div>
+            <div class="daily-actions">
+              <button class="btn btn-primary" data-action="speak-phrase" data-id="${daily.id}">
+                🔊 듣기
+              </button>
+              <button class="btn btn-outline" data-action="open-phrase" data-chapter="${daily.chapterId}" data-phrase="${daily.id}">
+                이 표현 배우기 →
+              </button>
+              <button class="btn ${routine.phraseDone ? 'btn-jade' : 'btn-soft'}" data-action="toggle-daily-phrase" data-id="${daily.id}">
+                ${routine.phraseDone ? '✓ 완료됨' : '○ 완료 체크 (+20XP)'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Today's 5 Words Quick Entry Card -->
+          <div class="hero-card daily-words-preview-card ${wordsDoneCount >= dailyWords.length ? 'card-done' : ''}">
+            <div class="daily-top">
+              <span class="pill pill-jade">🃏 오늘 단어 외우기 5개</span>
+              <span class="words-progress-pill">${wordsDoneCount} / ${dailyWords.length}</span>
+            </div>
+            <p class="dwp-desc">원어민 단어 MP3로 매일 5단어씩 가볍게 암기해요 (중복 없이 ${DAILY_WORD_POOL.length}단어 순환)</p>
+            <div class="progress-bar thin">
+              <div class="progress-fill fill-jade" style="width:${Math.round((wordsDoneCount / dailyWords.length) * 100)}%"></div>
+            </div>
+            <div class="dwp-chip-row">
+              ${dailyWords
+                .map((w) => {
+                  const done = routine.wordsDone.includes(w.h);
+                  return `<span class="dwp-word-chip ${done ? 'done' : ''}">${done ? '✓ ' : ''}${escapeHtml(w.h)}</span>`;
+                })
+                .join('')}
+            </div>
+            <div class="dwp-actions">
+              <button class="btn btn-jade btn-block" data-action="open-today-words">
+                ${wordsDoneCount >= dailyWords.length ? '✓ 오늘 5단어 복습하기 →' : '▶ 오늘 단어 5개 외우기 →'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Continue Learning Smart Banner -->
+      ${
+        lastChapter && lastPhrase
+          ? `
+        <section class="continue-banner" data-action="continue-study" role="button" tabindex="0">
+          <div class="continue-left">
+            <div class="continue-kicker">⚡ 방금 학습하던 곳에서 바로 이어하기</div>
+            <div class="continue-title">
+              <span>${lastChapter.emoji} ${escapeHtml(lastChapter.title)}</span>
+              ${renderLevelBadge(lastChapter.level, lastChapter.levelLabel)}
+            </div>
+            <div class="continue-phrase">
+              #${(lastStudy.phraseIndex || 0) + 1} · <span class="zh-inline">${escapeHtml(lastPhrase.hanzi)}</span> — ${escapeHtml(lastPhrase.meaning)}
+            </div>
+          </div>
+          <div class="continue-right">
+            <div class="continue-prog-pill">${lastProg.done}/${lastProg.total} 완료</div>
+            <span class="btn btn-primary btn-sm">이어서 하기 →</span>
+          </div>
+        </section>
+      `
+          : `
+        <section class="continue-banner" data-action="open-chapter" data-chapter="${CHAPTERS[0].id}" role="button" tabindex="0">
+          <div class="continue-left">
+            <div class="continue-kicker">⚡ 처음이라면 여기서 1탭으로 시작!</div>
+            <div class="continue-title">
+              <span>${CHAPTERS[0].emoji} ${escapeHtml(CHAPTERS[0].title)}</span>
+              ${renderLevelBadge(CHAPTERS[0].level, CHAPTERS[0].levelLabel)}
+            </div>
+            <div class="continue-phrase">
+              “${escapeHtml(CHAPTERS[0].phrases[0].hanzi)}” — ${escapeHtml(CHAPTERS[0].phrases[0].meaning)}
+            </div>
+          </div>
+          <div class="continue-right">
+            <span class="btn btn-primary btn-sm">바로 시작 →</span>
+          </div>
+        </section>
+      `
+      }
+
+      <!-- 3. Chapter Exploration -->
+      ${renderChapterExplorerSection({ searchQuery, activeLevel, activeCategory, compactHome: true })}
+
+      <!-- 4. Learner Stats, Level & Badges (below routine & chapter exploration) -->
+      <section class="stats-overview-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">📊 나의 학습 기록 &amp; 업적</h2>
+            <p class="section-desc">매일 루틴과 챕터 학습으로 XP와 배지를 차곡차곡 쌓아 보세요</p>
+          </div>
+        </div>
+
+        <div class="hero-card stats-card">
+          <div class="stats-header">
+            <div class="rank-pill-head">
+              <span class="rank-emoji">${rank.emoji}</span>
+              <div>
+                <div class="stats-title">Lv.${rank.level} ${escapeHtml(rank.title)}</div>
+                <div class="rank-sub">${rank.xp} XP ${rank.nextRank ? `· 다음 등급까지 ${rank.xpNeeded} XP` : '· 최고 등급 달성!'}</div>
+              </div>
+            </div>
+            <span class="pill pill-jade">🔥 ${streakCount}일</span>
+          </div>
+
+          <div class="goal-dashboard-row">
+            ${renderMiniRing(dailyGoal.percent, 72, 7, dailyGoal.completed ? 'var(--jade)' : 'var(--accent)')}
+            <div class="goal-meta">
+              <div class="goal-title">${dailyGoal.completed ? '🎉 오늘의 목표 달성!' : '🎯 오늘의 학습 목표'}</div>
+              <div class="goal-numbers"><strong>${dailyGoal.current}</strong> / ${dailyGoal.goal} XP</div>
+              <div class="goal-sub">마스터 ${masteredCount}/${totalPhrases} (${overallPercent}%) · 복습 ${store.getReviewIds().length}개</div>
+            </div>
+          </div>
+
+          <!-- 7-Day Activity Mini Chart -->
+          <div class="weekly-chart" aria-label="최근 7일 학습량">
+            ${weekly
+              .map((day) => {
+                const h = Math.max(8, Math.round((day.xp / maxWeekXp) * 100));
+                return `
+                  <div class="wk-col ${day.isToday ? 'today' : ''}" title="${day.dateStr}: ${day.xp} XP">
+                    <div class="wk-bar-wrap">
+                      <div class="wk-bar ${day.xp >= dailyGoal.goal ? 'goal-hit' : ''}" style="height:${h}%"></div>
+                    </div>
+                    <span class="wk-label">${day.label}</span>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <div class="quick-start-row">
+            <button class="btn btn-soft btn-sm" data-nav="review">🗂️ 복습 카드</button>
+            <button class="btn btn-soft btn-sm" data-action="toggle-speaker">
+              ${speaker === 'f' ? '👩 여성 (샤오샤오)' : '👨 남성 (윤시)'}
+            </button>
+          </div>
+        </div>
+
+        <div class="achievements-strip">
+          <div class="ach-header">
+            <span class="ach-title">🏅 나의 학습 업적 (${unlockedSet.size}/${ACHIEVEMENT_DEFS.length})</span>
+            <span class="ach-hint">표현 마스터 · 말하기 90%+ · 3연속 콤보로 배지를 모아 보세요</span>
+          </div>
+          <div class="ach-list">
+            ${ACHIEVEMENT_DEFS.map((b) => {
+              const on = unlockedSet.has(b.id);
+              return `
+                <div class="ach-chip ${on ? 'unlocked' : 'locked'}" title="${escapeHtml(b.desc)}">
+                  <span class="ach-emoji">${b.emoji}</span>
+                  <div class="ach-txt">
+                    <strong>${escapeHtml(b.title)}</strong>
+                    <span>${escapeHtml(b.desc)}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+export function renderTodayView({ wordMask = 'all', revealedWords = [] }) {
+  const now = new Date();
+  const todayKey = getDateKey(now);
+  const dateLabel = formatKoreanDate(now);
+  const dayOfYear = getDayOfYear(now);
+  const daily = getDailyPick(now);
+  const dailyWords = getDailyWords(now, 5);
+  const routine = store.getDailyRoutine(todayKey);
+  const toneColors = store.getSetting('toneColors');
+  const showKoPron = store.getSetting('showKoPron');
+  const speaker = store.getSetting('speaker');
+  const dailyHasMp3 = hasNativeAudio({ phraseId: daily.id, speaker });
+
+  const wordsDoneCount = dailyWords.filter((w) => routine.wordsDone.includes(w.h)).length;
+  const allWordsDone = wordsDoneCount >= dailyWords.length;
+  const totalDone = (routine.phraseDone ? 1 : 0) + wordsDoneCount;
+  const totalPercent = Math.round((totalDone / 6) * 100);
+
+  return `
+    <div class="page-wrap today-page fade-in">
+      <!-- Routine Summary Header -->
+      <section class="today-banner">
+        <div class="routine-head">
+          <div>
+            <div class="routine-date-line">📅 ${escapeHtml(dateLabel)} · <strong>Day ${Math.min(dayOfYear, 365)}/365</strong></div>
+            <h2 class="routine-heading">☀️ 오늘의 짧은 루틴 (표현 1 + 단어 5)</h2>
+          </div>
+          <span class="pill ${totalDone >= 6 ? 'pill-jade' : 'pill-accent'}">
+            ${totalDone >= 6 ? '🎉 오늘 루틴 100% 완료!' : `진행률 ${totalDone}/6 (${totalPercent}%)`}
+          </span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill ${totalDone >= 6 ? 'fill-jade' : ''}" style="width:${totalPercent}%"></div>
+        </div>
+      </section>
+
+      <!-- Today's 5 Words -->
+      <section class="panel-card daily-words-section" id="daily-words-section">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">🃏 오늘 단어 외우기 5개 (${wordsDoneCount}/${dailyWords.length})</h3>
+            <p class="panel-hint">카드를 눌러 뜻을 가리거나 뒤집어 확인하고, 5개를 모두 외우면 +25 XP (하루 1회)</p>
+          </div>
+          <span class="pill ${allWordsDone ? 'pill-jade' : 'pill-soft'}">
+            ${routine.wordsXpClaimed ? '✓ +25 XP 지급됨' : allWordsDone ? '완료!' : `${wordsDoneCount}/${dailyWords.length}`}
+          </span>
+        </div>
+
+        <div class="progress-bar thin">
+          <div class="progress-fill fill-jade" style="width:${Math.round((wordsDoneCount / dailyWords.length) * 100)}%"></div>
+        </div>
+
+        <div class="assist-toolbar">
+          <div class="mask-segmented" role="group" aria-label="단어 가리기 모드">
+            <button class="seg-btn ${wordMask === 'all' ? 'active' : ''}" data-action="set-daily-word-mask" data-mask="all">전체 보기</button>
+            <button class="seg-btn ${wordMask === 'hideMeaning' ? 'active' : ''}" data-action="set-daily-word-mask" data-mask="hideMeaning">뜻 가리기</button>
+            <button class="seg-btn ${wordMask === 'hideAll' ? 'active' : ''}" data-action="set-daily-word-mask" data-mask="hideAll">병음·뜻 가리기</button>
+          </div>
+          <span class="panel-hint">각 카드를 탭해도 뒤집기 가능</span>
+        </div>
+
+        <div class="daily-word-list">
+          ${dailyWords
+            .map((w, idx) => {
+              const memorized = routine.wordsDone.includes(w.h);
+              const toggled = revealedWords.includes(w.h);
+              const hideMeaning = wordMask === 'all' ? toggled : !toggled;
+              const hidePinyin = wordMask === 'hideAll' ? !toggled : wordMask === 'all' ? toggled : false;
+
+              return `
+                <article class="daily-word-card ${memorized ? 'is-memorized' : ''}">
+                  <div class="dwc-top">
+                    <span class="dwc-index">${idx + 1} / ${dailyWords.length}</span>
+                    <button
+                      class="dwc-source-btn"
+                      data-action="open-phrase"
+                      data-chapter="${w.chapterId}"
+                      data-phrase="${w.phraseId}"
+                      title="이 단어가 쓰인 표현 보기"
+                    >
+                      ${w.chapterEmoji} ${escapeHtml(w.chapterTitle)} →
+                    </button>
+                  </div>
+
+                  <div class="dwc-main-row">
+                    <div
+                      class="dwc-flip-area"
+                      data-action="flip-daily-word"
+                      data-word="${escapeHtml(w.h)}"
+                      role="button"
+                      tabindex="0"
+                      aria-label="단어 뜻 가리기 또는 보기"
+                    >
+                      <div class="dwc-hanzi">${renderToneColoredToken(w, toneColors)}</div>
+                      <div class="dwc-pinyin ${hidePinyin ? 'masked-inline' : ''}">
+                        ${hidePinyin ? '병음 숨김 · 탭해서 보기' : escapeHtml(w.p)}
+                      </div>
+                      <div class="dwc-meaning ${hideMeaning ? 'masked-inline' : ''}">
+                        ${hideMeaning ? '뜻 숨김 · 탭해서 확인' : escapeHtml(w.m)}
+                      </div>
+                    </div>
+
+                    <div class="dwc-side-actions">
+                      <button
+                        class="btn btn-soft dwc-audio-btn"
+                        data-action="speak-token"
+                        data-token="${escapeHtml(w.h)}"
+                        data-rate="0.9"
+                        aria-label="${escapeHtml(w.h)} 듣기"
+                      >
+                        🔊 듣기
+                      </button>
+                      <button
+                        class="btn ${memorized ? 'btn-jade' : 'btn-outline'} dwc-check-btn"
+                        data-action="toggle-daily-word"
+                        data-word="${escapeHtml(w.h)}"
+                      >
+                        ${memorized ? '✓ 외웠어요' : '○ 외웠어요'}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+
+      <!-- Today's Expression (1 per day, 365 unique) -->
+      <section class="hero-card daily-card ${routine.phraseDone ? 'card-done' : ''}" id="daily-expression-section">
+        <div class="daily-top">
+          <span class="pill pill-accent">☀️ 오늘의 표현 (365일 #${Math.min(dayOfYear, 365)})</span>
+          <div class="daily-tags">
+            ${renderLevelBadge(daily.level, daily.levelLabel)}
+            <span class="daily-chapter-tag">${daily.chapterEmoji} ${escapeHtml(daily.chapterTitle)}</span>
+          </div>
+        </div>
+        <div class="daily-hanzi">${renderToneColoredHanzi(daily, toneColors)}</div>
+        <div class="daily-pinyin">${escapeHtml(daily.pinyin)}</div>
+        ${showKoPron ? `<div class="phrase-kopron">[ ${escapeHtml(daily.koPron)} ]</div>` : ''}
+        <div class="daily-meaning">${escapeHtml(daily.meaning)}</div>
+        <div class="phrase-literal">직역: ${escapeHtml(daily.literal)}</div>
+        <div class="daily-tip-box">💡 ${escapeHtml(daily.streetTip)}</div>
+        <div class="daily-audio-note">
+          ${dailyHasMp3 ? '🎙️ 북경 원어민 MP3 재생' : '🔊 기기 중국어(zh-CN) 음성 폴백 재생'}
+        </div>
+        <div class="daily-actions">
+          <button class="btn btn-primary" data-action="speak-phrase" data-id="${daily.id}">
+            🔊 듣기
+          </button>
+          <button class="btn btn-outline" data-action="open-phrase" data-chapter="${daily.chapterId}" data-phrase="${daily.id}">
+            이 표현 배우기 →
+          </button>
+          <button class="btn ${routine.phraseDone ? 'btn-jade' : 'btn-soft'}" data-action="toggle-daily-phrase" data-id="${daily.id}">
+            ${routine.phraseDone ? '✓ 오늘 표현 완료됨' : routine.phraseXpClaimed ? '○ 완료 체크' : '○ 완료 체크 (+20XP)'}
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+export function renderChaptersView({ searchQuery = '', activeLevel = 'all', activeCategory = '전체' }) {
+  return `
+    <div class="page-wrap chapters-page fade-in">
+      ${renderChapterExplorerSection({ searchQuery, activeLevel, activeCategory, compactHome: false })}
     </div>
   `;
 }
@@ -448,7 +763,7 @@ export function renderChapterStudioView(ctx) {
     <div class="page-wrap studio-page fade-in">
       <!-- Chapter Top Bar + Live Progress & XP Strip -->
       <div class="studio-top">
-        <button class="btn btn-ghost btn-sm desktop-back-btn" data-nav="home">← 챕터 목록</button>
+        <button class="btn btn-ghost btn-sm desktop-back-btn" data-nav="chapters">← 챕터 목록</button>
         <div class="studio-chapter-info">
           <span class="studio-emoji">${chapter.emoji}</span>
           <div>
@@ -519,16 +834,19 @@ export function renderChapterStudioView(ctx) {
       ${
         mode !== 'dialogue'
           ? `
-        <!-- Thumb-friendly Bottom Phrase Navigation (Swipe supported too!) -->
+        <!-- Thumb-friendly Bottom Phrase & Master Controls (Swipe supported too!) -->
         <div class="bottom-nav-controls">
-          <button class="btn btn-outline" data-action="prev-phrase" ${phraseIndex === 0 ? 'disabled' : ''}>
-            ← 이전 표현
+          <button class="btn btn-outline thumb-nav-btn" data-action="prev-phrase" ${phraseIndex === 0 ? 'disabled' : ''}>
+            ← 이전
           </button>
-          <span class="swipe-hint-pill">${phraseIndex + 1} / ${chapter.phrases.length} · 좌우 스와이프 가능</span>
-          <button class="btn btn-primary" data-action="next-phrase" ${phraseIndex === chapter.phrases.length - 1 ? 'disabled' : ''}>
-            다음 표현 →
+          <button class="btn ${mastered ? 'btn-jade' : 'btn-soft'} thumb-master-btn" data-action="toggle-mastered" data-id="${phrase.id}">
+            ${mastered ? '✓ 마스터' : '○ 마스터'}
+          </button>
+          <button class="btn btn-primary thumb-nav-btn" data-action="next-phrase" ${phraseIndex === chapter.phrases.length - 1 ? 'disabled' : ''}>
+            다음 →
           </button>
         </div>
+        <div class="studio-swipe-caption">${phraseIndex + 1} / ${chapter.phrases.length} · 카드 좌우 스와이프 가능</div>
       `
           : ''
       }
@@ -545,6 +863,7 @@ function renderReadMode({ phrase, mastered, bookmarked, rate, speaker, toneColor
   const isBlindHidden = maskMode === 'blind' && !blindRevealed;
   const hidePinyin = maskMode === 'hidePinyin' || isBlindHidden;
   const hideMeaning = maskMode === 'hideMeaning' || isBlindHidden;
+  const isNativeMp3 = hasNativeAudio({ phraseId: phrase.id, speaker });
 
   return `
     <div class="assist-toolbar">
@@ -604,7 +923,7 @@ function renderReadMode({ phrase, mastered, bookmarked, rate, speaker, toneColor
 
       <div class="audio-control-bar">
         <button class="btn btn-primary btn-lg play-main-btn" data-action="speak-current">
-          🔊 북경 원어민 듣기
+          ${isNativeMp3 ? '🔊 북경 원어민 듣기' : '🔊 중국어 듣기 (기기 음성)'}
         </button>
         <div class="speaker-toggle" role="group" aria-label="원어민 성별 선택">
           <button class="speed-btn ${speaker === 'f' ? 'active' : ''}" data-action="set-speaker" data-speaker="f">👩 여성</button>
@@ -630,7 +949,7 @@ function renderReadMode({ phrase, mastered, bookmarked, rate, speaker, toneColor
     <section class="panel-card">
       <div class="panel-header">
         <h3 class="panel-title">🔍 단어별 탭 분해</h3>
-        <span class="panel-hint">단어를 누르면 뜻·성조 곡선·원어민 개별 발음이 재생돼요</span>
+        <span class="panel-hint">단어를 누르면 뜻·성조 곡선·개별 발음이 재생돼요</span>
       </div>
       <div class="token-chip-grid">
         ${phrase.tokens
@@ -755,7 +1074,7 @@ function renderListenMode({ chapter, phrase, rate, speaker, shadowingState, quiz
           <div class="panel-header">
             <div>
               <h3 class="panel-title">🎧 핸즈프리 출퇴근 쉐도잉</h3>
-              <p class="panel-hint">북경 원어민 재생 → 따라 말하기(3초) → 자동 진행</p>
+              <p class="panel-hint">중국어 재생 → 따라 말하기(3초) → 자동 진행</p>
             </div>
             <span class="pill ${isPlayingShadow ? 'pill-accent' : 'pill-soft'}">
               ${isPlayingShadow ? '재생 중' : '대기'}
@@ -763,7 +1082,7 @@ function renderListenMode({ chapter, phrase, rate, speaker, shadowingState, quiz
           </div>
 
           <div class="shadowing-stage">
-            <div class="shadowing-status">${escapeHtml(shadowingState.statusText || '시작 버튼을 누르면 챕터 전체를 원어민 음성으로 들려드려요.')}</div>
+            <div class="shadowing-status">${escapeHtml(shadowingState.statusText || '시작 버튼을 누르면 챕터 전체를 순서대로 들려드려요.')}</div>
             <div class="shadowing-now-hanzi">${escapeHtml(phrase.hanzi)}</div>
             <div class="shadowing-now-meaning">${escapeHtml(phrase.meaning)}</div>
           </div>
@@ -849,7 +1168,7 @@ function renderListenMode({ chapter, phrase, rate, speaker, shadowingState, quiz
           `
               : `
             <div class="quiz-start-box">
-              <p>이 챕터(${chapter.phrases.length}개 표현)로 북경 원어민 듣기 테스트를 시작할까요?</p>
+              <p>이 챕터(${chapter.phrases.length}개 표현)로 중국어 듣기 테스트를 시작할까요?</p>
               <button class="btn btn-primary" data-action="quiz-start">🎯 청해 퀴즈 시작하기</button>
             </div>
           `
@@ -937,10 +1256,10 @@ function renderSpeakMode({ chapter, phraseIndex, phrase, speaker, toneColors, sp
 
       <div class="speak-model-row">
         <button class="btn btn-soft" data-action="speak-phrase" data-id="${phrase.id}" data-rate="1.0">
-          🔊 원어민 (정상 1.0x)
+          ${hasNativeAudio({ phraseId: phrase.id, speaker }) ? '🔊 원어민 (정상 1.0x)' : '🔊 듣기 (정상 1.0x)'}
         </button>
         <button class="btn btn-soft" data-action="speak-phrase" data-id="${phrase.id}" data-rate="0.75">
-          🐢 원어민 (천천히 0.75x)
+          ${hasNativeAudio({ phraseId: phrase.id, speaker }) ? '🐢 원어민 (천천히 0.75x)' : '🐢 천천히 (0.75x)'}
         </button>
         <div class="speaker-toggle">
           <button class="speed-btn ${speaker === 'f' ? 'active' : ''}" data-action="set-speaker" data-speaker="f">👩 여성</button>
@@ -1261,7 +1580,7 @@ export function renderReviewView({ filter = 'all', cardIdx = 0, flipped = false 
           </div>
 
           <div class="flashcard-actions">
-            <button class="btn btn-soft" data-action="speak-phrase" data-id="${current.id}">🔊 원어민 듣기</button>
+            <button class="btn btn-soft" data-action="speak-phrase" data-id="${current.id}">🔊 듣기</button>
             <button class="btn btn-soft" data-action="review-next">다음 카드 →</button>
             <button class="btn btn-jade" data-action="review-master" data-id="${current.id}">✓ 완벽히 외웠어요 (+15XP)</button>
           </div>
@@ -1310,6 +1629,7 @@ export function renderBenchmarkView() {
           <h2 class="section-title">✨ 기존 앱 벤치마킹 &amp; 개선 설계</h2>
           <p class="section-desc">유사 중국어 학습 앱·웹사이트의 불편한 점을 분석해 실전 중심으로 업그레이드했습니다.</p>
         </div>
+        <button class="btn btn-soft btn-sm" data-nav="settings">← 설정으로</button>
       </div>
 
       <div class="benchmark-grid">
@@ -1378,8 +1698,8 @@ export function renderSettingsView({ canInstallPwa }) {
     <div class="page-wrap settings-page fade-in">
       <div class="section-header">
         <div>
-          <h2 class="section-title">⚙️ 표준 북경어 원어민 음성 &amp; 학습 설정</h2>
-          <p class="section-desc">1,151개 스튜디오 원어민 MP3와 로컬 AI 음성인식, 일일 목표를 맞춤 설정합니다.</p>
+          <h2 class="section-title">⚙️ 표준 북경어 음성 &amp; 학습 설정</h2>
+          <p class="section-desc">365표현·24대화·826단어 원어민 MP3와 일일 목표를 설정합니다.</p>
         </div>
       </div>
 
@@ -1388,9 +1708,9 @@ export function renderSettingsView({ canInstallPwa }) {
         <div class="panel-header">
           <div>
             <h3 class="panel-title">🎙️ 북경 표준어(普通话) 원어민 화자 선택</h3>
-            <p class="panel-hint">iPhone · Android · Windows/Mac 모두 동일한 스튜디오 원어민 품질로 재생됩니다.</p>
+            <p class="panel-hint">365표현·24대화·826단어 전부 북경 원어민 MP3로 재생됩니다.</p>
           </div>
-          <span class="pill pill-jade">✓ 1,151개 원어민 MP3 내장</span>
+          <span class="pill pill-jade">✓ 1,658개 MP3 내장</span>
         </div>
 
         <div class="speaker-cards">
@@ -1509,6 +1829,17 @@ export function renderSettingsView({ canInstallPwa }) {
             <strong>💻 PC (Windows / Mac)</strong>
             <p>Chrome·Edge 주소창 오른쪽의 <strong>앱 설치(⊕)</strong> 아이콘을 클릭하면 독립 창으로 실행되며 키보드 단축키를 지원합니다.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- Learning Guide & App Benchmark Link -->
+      <section class="panel-card">
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">✨ 학습법 &amp; 앱 특징 (성조 가이드 포함)</div>
+            <div class="setting-desc">길거리 중국어 v6 설계 포인트와 북경어 4성 + 경성 한눈에 보기를 확인합니다.</div>
+          </div>
+          <button class="btn btn-soft btn-sm" data-nav="benchmark">자세히 보기 →</button>
         </div>
       </section>
 

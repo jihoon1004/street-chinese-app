@@ -32,6 +32,7 @@ const DEFAULT_STATE = {
   maxCombo: 0,
   unlockedBadges: [],
   dailyLog: {}, // { 'YYYY-MM-DD': xp }
+  dailyRoutine: {}, // { 'YYYY-MM-DD': { phraseDone, phraseId, phraseXpClaimed, wordsDone, wordsXpClaimed } }
   lastStudy: null, // { chapterId, phraseIndex, mode, updatedAt }
   streak: {
     count: 1,
@@ -75,6 +76,7 @@ class StorageStore {
         streak: { ...DEFAULT_STATE.streak, ...(parsed.streak || {}) },
         settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
         dailyLog: { ...(parsed.dailyLog || {}) },
+        dailyRoutine: { ...(parsed.dailyRoutine || {}) },
         unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : []
       };
     } catch {
@@ -240,6 +242,101 @@ class StorageStore {
   setDailyGoal(xpGoal) {
     this.state.dailyGoalXp = Number(xpGoal) || 100;
     this.save();
+  }
+
+  getDailyRoutine(dateStr = getDateStr(0)) {
+    const raw = (this.state.dailyRoutine && this.state.dailyRoutine[dateStr]) || null;
+    return {
+      phraseDone: Boolean(raw && raw.phraseDone),
+      phraseId: (raw && raw.phraseId) || null,
+      phraseXpClaimed: Boolean(raw && raw.phraseXpClaimed),
+      wordsDone: Array.isArray(raw && raw.wordsDone) ? [...raw.wordsDone] : [],
+      wordsXpClaimed: Boolean(raw && raw.wordsXpClaimed)
+    };
+  }
+
+  _ensureDailyRoutine(dateStr = getDateStr(0)) {
+    if (!this.state.dailyRoutine || typeof this.state.dailyRoutine !== 'object') {
+      this.state.dailyRoutine = {};
+    }
+    if (!this.state.dailyRoutine[dateStr]) {
+      this.state.dailyRoutine[dateStr] = {
+        phraseDone: false,
+        phraseId: null,
+        phraseXpClaimed: false,
+        wordsDone: [],
+        wordsXpClaimed: false
+      };
+    }
+    const entry = this.state.dailyRoutine[dateStr];
+    if (!Array.isArray(entry.wordsDone)) entry.wordsDone = [];
+    return entry;
+  }
+
+  isDailyPhraseDone(dateStr = getDateStr(0)) {
+    return this.getDailyRoutine(dateStr).phraseDone;
+  }
+
+  toggleDailyPhraseDone(phraseId, chapters = null, dateStr = getDateStr(0)) {
+    this.syncDate();
+    const entry = this._ensureDailyRoutine(dateStr);
+    entry.phraseDone = !entry.phraseDone;
+    entry.phraseId = phraseId || entry.phraseId;
+
+    let reward = null;
+    if (entry.phraseDone && !entry.phraseXpClaimed) {
+      entry.phraseXpClaimed = true;
+      reward = this.awardXp(20, { chapters });
+    } else {
+      this.save();
+    }
+
+    return {
+      done: entry.phraseDone,
+      reward,
+      xpClaimed: entry.phraseXpClaimed
+    };
+  }
+
+  isDailyWordDone(wordHanzi, dateStr = getDateStr(0)) {
+    return this.getDailyRoutine(dateStr).wordsDone.includes(wordHanzi);
+  }
+
+  toggleDailyWordDone(wordHanzi, todayWords = [], chapters = null, dateStr = getDateStr(0)) {
+    this.syncDate();
+    const entry = this._ensureDailyRoutine(dateStr);
+    const idx = entry.wordsDone.indexOf(wordHanzi);
+    let memorized = false;
+    if (idx >= 0) {
+      entry.wordsDone.splice(idx, 1);
+    } else {
+      entry.wordsDone.push(wordHanzi);
+      memorized = true;
+    }
+
+    const expectedKeys = todayWords.map((w) => (typeof w === 'string' ? w : w.h));
+    const doneCount = expectedKeys.length
+      ? expectedKeys.filter((h) => entry.wordsDone.includes(h)).length
+      : entry.wordsDone.length;
+    const total = expectedKeys.length || 5;
+    const allDone = total > 0 && doneCount >= total;
+
+    let reward = null;
+    if (allDone && !entry.wordsXpClaimed) {
+      entry.wordsXpClaimed = true;
+      reward = this.awardXp(25, { chapters });
+    } else {
+      this.save();
+    }
+
+    return {
+      memorized,
+      doneCount,
+      total,
+      allDone,
+      reward,
+      xpClaimed: entry.wordsXpClaimed
+    };
   }
 
   recordPractice() {

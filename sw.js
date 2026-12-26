@@ -1,10 +1,10 @@
-const CACHE_NAME = 'street-chinese-v5';
+const CACHE_NAME = 'street-chinese-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css?v=5',
-  './js/app.js?v=5',
+  './css/styles.css?v=6',
+  './js/app.js?v=6',
   './js/speech.js',
   './js/storage.js',
   './js/ui.js',

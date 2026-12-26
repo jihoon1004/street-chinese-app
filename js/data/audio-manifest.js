@@ -960,6 +960,506 @@ export const AUDIO_MANIFEST = {
     "hl10": {
       "f": "audio/f/hl10.mp3",
       "m": "audio/m/hl10.mp3"
+    },
+    "sb11": {
+      "f": "audio/f/sb11.mp3",
+      "m": "audio/m/sb11.mp3"
+    },
+    "sb12": {
+      "f": "audio/f/sb12.mp3",
+      "m": "audio/m/sb12.mp3"
+    },
+    "sb13": {
+      "f": "audio/f/sb13.mp3",
+      "m": "audio/m/sb13.mp3"
+    },
+    "sb14": {
+      "f": "audio/f/sb14.mp3",
+      "m": "audio/m/sb14.mp3"
+    },
+    "sb15": {
+      "f": "audio/f/sb15.mp3",
+      "m": "audio/m/sb15.mp3"
+    },
+    "sb16": {
+      "f": "audio/f/sb16.mp3",
+      "m": "audio/m/sb16.mp3"
+    },
+    "rs11": {
+      "f": "audio/f/rs11.mp3",
+      "m": "audio/m/rs11.mp3"
+    },
+    "rs12": {
+      "f": "audio/f/rs12.mp3",
+      "m": "audio/m/rs12.mp3"
+    },
+    "rs13": {
+      "f": "audio/f/rs13.mp3",
+      "m": "audio/m/rs13.mp3"
+    },
+    "rs14": {
+      "f": "audio/f/rs14.mp3",
+      "m": "audio/m/rs14.mp3"
+    },
+    "rs15": {
+      "f": "audio/f/rs15.mp3",
+      "m": "audio/m/rs15.mp3"
+    },
+    "rs16": {
+      "f": "audio/f/rs16.mp3",
+      "m": "audio/m/rs16.mp3"
+    },
+    "cf11": {
+      "f": "audio/f/cf11.mp3",
+      "m": "audio/m/cf11.mp3"
+    },
+    "cf12": {
+      "f": "audio/f/cf12.mp3",
+      "m": "audio/m/cf12.mp3"
+    },
+    "cf13": {
+      "f": "audio/f/cf13.mp3",
+      "m": "audio/m/cf13.mp3"
+    },
+    "cf14": {
+      "f": "audio/f/cf14.mp3",
+      "m": "audio/m/cf14.mp3"
+    },
+    "cf15": {
+      "f": "audio/f/cf15.mp3",
+      "m": "audio/m/cf15.mp3"
+    },
+    "cf16": {
+      "f": "audio/f/cf16.mp3",
+      "m": "audio/m/cf16.mp3"
+    },
+    "cd11": {
+      "f": "audio/f/cd11.mp3",
+      "m": "audio/m/cd11.mp3"
+    },
+    "cd12": {
+      "f": "audio/f/cd12.mp3",
+      "m": "audio/m/cd12.mp3"
+    },
+    "cd13": {
+      "f": "audio/f/cd13.mp3",
+      "m": "audio/m/cd13.mp3"
+    },
+    "cd14": {
+      "f": "audio/f/cd14.mp3",
+      "m": "audio/m/cd14.mp3"
+    },
+    "cd15": {
+      "f": "audio/f/cd15.mp3",
+      "m": "audio/m/cd15.mp3"
+    },
+    "cd16": {
+      "f": "audio/f/cd16.mp3",
+      "m": "audio/m/cd16.mp3"
+    },
+    "mm11": {
+      "f": "audio/f/mm11.mp3",
+      "m": "audio/m/mm11.mp3"
+    },
+    "mm12": {
+      "f": "audio/f/mm12.mp3",
+      "m": "audio/m/mm12.mp3"
+    },
+    "mm13": {
+      "f": "audio/f/mm13.mp3",
+      "m": "audio/m/mm13.mp3"
+    },
+    "mm14": {
+      "f": "audio/f/mm14.mp3",
+      "m": "audio/m/mm14.mp3"
+    },
+    "mm15": {
+      "f": "audio/f/mm15.mp3",
+      "m": "audio/m/mm15.mp3"
+    },
+    "mm16": {
+      "f": "audio/f/mm16.mp3",
+      "m": "audio/m/mm16.mp3"
+    },
+    "tr11": {
+      "f": "audio/f/tr11.mp3",
+      "m": "audio/m/tr11.mp3"
+    },
+    "tr12": {
+      "f": "audio/f/tr12.mp3",
+      "m": "audio/m/tr12.mp3"
+    },
+    "tr13": {
+      "f": "audio/f/tr13.mp3",
+      "m": "audio/m/tr13.mp3"
+    },
+    "tr14": {
+      "f": "audio/f/tr14.mp3",
+      "m": "audio/m/tr14.mp3"
+    },
+    "tr15": {
+      "f": "audio/f/tr15.mp3",
+      "m": "audio/m/tr15.mp3"
+    },
+    "tr16": {
+      "f": "audio/f/tr16.mp3",
+      "m": "audio/m/tr16.mp3"
+    },
+    "ap11": {
+      "f": "audio/f/ap11.mp3",
+      "m": "audio/m/ap11.mp3"
+    },
+    "ap12": {
+      "f": "audio/f/ap12.mp3",
+      "m": "audio/m/ap12.mp3"
+    },
+    "ap13": {
+      "f": "audio/f/ap13.mp3",
+      "m": "audio/m/ap13.mp3"
+    },
+    "ap14": {
+      "f": "audio/f/ap14.mp3",
+      "m": "audio/m/ap14.mp3"
+    },
+    "ap15": {
+      "f": "audio/f/ap15.mp3",
+      "m": "audio/m/ap15.mp3"
+    },
+    "ap16": {
+      "f": "audio/f/ap16.mp3",
+      "m": "audio/m/ap16.mp3"
+    },
+    "sg11": {
+      "f": "audio/f/sg11.mp3",
+      "m": "audio/m/sg11.mp3"
+    },
+    "sg12": {
+      "f": "audio/f/sg12.mp3",
+      "m": "audio/m/sg12.mp3"
+    },
+    "sg13": {
+      "f": "audio/f/sg13.mp3",
+      "m": "audio/m/sg13.mp3"
+    },
+    "sg14": {
+      "f": "audio/f/sg14.mp3",
+      "m": "audio/m/sg14.mp3"
+    },
+    "sg15": {
+      "f": "audio/f/sg15.mp3",
+      "m": "audio/m/sg15.mp3"
+    },
+    "sg16": {
+      "f": "audio/f/sg16.mp3",
+      "m": "audio/m/sg16.mp3"
+    },
+    "ds11": {
+      "f": "audio/f/ds11.mp3",
+      "m": "audio/m/ds11.mp3"
+    },
+    "ds12": {
+      "f": "audio/f/ds12.mp3",
+      "m": "audio/m/ds12.mp3"
+    },
+    "ds13": {
+      "f": "audio/f/ds13.mp3",
+      "m": "audio/m/ds13.mp3"
+    },
+    "ds14": {
+      "f": "audio/f/ds14.mp3",
+      "m": "audio/m/ds14.mp3"
+    },
+    "ds15": {
+      "f": "audio/f/ds15.mp3",
+      "m": "audio/m/ds15.mp3"
+    },
+    "ps11": {
+      "f": "audio/f/ps11.mp3",
+      "m": "audio/m/ps11.mp3"
+    },
+    "ps12": {
+      "f": "audio/f/ps12.mp3",
+      "m": "audio/m/ps12.mp3"
+    },
+    "ps13": {
+      "f": "audio/f/ps13.mp3",
+      "m": "audio/m/ps13.mp3"
+    },
+    "ps14": {
+      "f": "audio/f/ps14.mp3",
+      "m": "audio/m/ps14.mp3"
+    },
+    "ps15": {
+      "f": "audio/f/ps15.mp3",
+      "m": "audio/m/ps15.mp3"
+    },
+    "trc11": {
+      "f": "audio/f/trc11.mp3",
+      "m": "audio/m/trc11.mp3"
+    },
+    "trc12": {
+      "f": "audio/f/trc12.mp3",
+      "m": "audio/m/trc12.mp3"
+    },
+    "trc13": {
+      "f": "audio/f/trc13.mp3",
+      "m": "audio/m/trc13.mp3"
+    },
+    "trc14": {
+      "f": "audio/f/trc14.mp3",
+      "m": "audio/m/trc14.mp3"
+    },
+    "trc15": {
+      "f": "audio/f/trc15.mp3",
+      "m": "audio/m/trc15.mp3"
+    },
+    "ht11": {
+      "f": "audio/f/ht11.mp3",
+      "m": "audio/m/ht11.mp3"
+    },
+    "ht12": {
+      "f": "audio/f/ht12.mp3",
+      "m": "audio/m/ht12.mp3"
+    },
+    "ht13": {
+      "f": "audio/f/ht13.mp3",
+      "m": "audio/m/ht13.mp3"
+    },
+    "ht14": {
+      "f": "audio/f/ht14.mp3",
+      "m": "audio/m/ht14.mp3"
+    },
+    "ht15": {
+      "f": "audio/f/ht15.mp3",
+      "m": "audio/m/ht15.mp3"
+    },
+    "sc11": {
+      "f": "audio/f/sc11.mp3",
+      "m": "audio/m/sc11.mp3"
+    },
+    "sc12": {
+      "f": "audio/f/sc12.mp3",
+      "m": "audio/m/sc12.mp3"
+    },
+    "sc13": {
+      "f": "audio/f/sc13.mp3",
+      "m": "audio/m/sc13.mp3"
+    },
+    "sc14": {
+      "f": "audio/f/sc14.mp3",
+      "m": "audio/m/sc14.mp3"
+    },
+    "sc15": {
+      "f": "audio/f/sc15.mp3",
+      "m": "audio/m/sc15.mp3"
+    },
+    "fs11": {
+      "f": "audio/f/fs11.mp3",
+      "m": "audio/m/fs11.mp3"
+    },
+    "fs12": {
+      "f": "audio/f/fs12.mp3",
+      "m": "audio/m/fs12.mp3"
+    },
+    "fs13": {
+      "f": "audio/f/fs13.mp3",
+      "m": "audio/m/fs13.mp3"
+    },
+    "fs14": {
+      "f": "audio/f/fs14.mp3",
+      "m": "audio/m/fs14.mp3"
+    },
+    "fs15": {
+      "f": "audio/f/fs15.mp3",
+      "m": "audio/m/fs15.mp3"
+    },
+    "bt11": {
+      "f": "audio/f/bt11.mp3",
+      "m": "audio/m/bt11.mp3"
+    },
+    "bt12": {
+      "f": "audio/f/bt12.mp3",
+      "m": "audio/m/bt12.mp3"
+    },
+    "bt13": {
+      "f": "audio/f/bt13.mp3",
+      "m": "audio/m/bt13.mp3"
+    },
+    "bt14": {
+      "f": "audio/f/bt14.mp3",
+      "m": "audio/m/bt14.mp3"
+    },
+    "bt15": {
+      "f": "audio/f/bt15.mp3",
+      "m": "audio/m/bt15.mp3"
+    },
+    "ll11": {
+      "f": "audio/f/ll11.mp3",
+      "m": "audio/m/ll11.mp3"
+    },
+    "ll12": {
+      "f": "audio/f/ll12.mp3",
+      "m": "audio/m/ll12.mp3"
+    },
+    "ll13": {
+      "f": "audio/f/ll13.mp3",
+      "m": "audio/m/ll13.mp3"
+    },
+    "ll14": {
+      "f": "audio/f/ll14.mp3",
+      "m": "audio/m/ll14.mp3"
+    },
+    "ll15": {
+      "f": "audio/f/ll15.mp3",
+      "m": "audio/m/ll15.mp3"
+    },
+    "he11": {
+      "f": "audio/f/he11.mp3",
+      "m": "audio/m/he11.mp3"
+    },
+    "he12": {
+      "f": "audio/f/he12.mp3",
+      "m": "audio/m/he12.mp3"
+    },
+    "he13": {
+      "f": "audio/f/he13.mp3",
+      "m": "audio/m/he13.mp3"
+    },
+    "he14": {
+      "f": "audio/f/he14.mp3",
+      "m": "audio/m/he14.mp3"
+    },
+    "he15": {
+      "f": "audio/f/he15.mp3",
+      "m": "audio/m/he15.mp3"
+    },
+    "st11": {
+      "f": "audio/f/st11.mp3",
+      "m": "audio/m/st11.mp3"
+    },
+    "st12": {
+      "f": "audio/f/st12.mp3",
+      "m": "audio/m/st12.mp3"
+    },
+    "st13": {
+      "f": "audio/f/st13.mp3",
+      "m": "audio/m/st13.mp3"
+    },
+    "st14": {
+      "f": "audio/f/st14.mp3",
+      "m": "audio/m/st14.mp3"
+    },
+    "om11": {
+      "f": "audio/f/om11.mp3",
+      "m": "audio/m/om11.mp3"
+    },
+    "om12": {
+      "f": "audio/f/om12.mp3",
+      "m": "audio/m/om12.mp3"
+    },
+    "om13": {
+      "f": "audio/f/om13.mp3",
+      "m": "audio/m/om13.mp3"
+    },
+    "om14": {
+      "f": "audio/f/om14.mp3",
+      "m": "audio/m/om14.mp3"
+    },
+    "om15": {
+      "f": "audio/f/om15.mp3",
+      "m": "audio/m/om15.mp3"
+    },
+    "cn11": {
+      "f": "audio/f/cn11.mp3",
+      "m": "audio/m/cn11.mp3"
+    },
+    "cn12": {
+      "f": "audio/f/cn12.mp3",
+      "m": "audio/m/cn12.mp3"
+    },
+    "cn13": {
+      "f": "audio/f/cn13.mp3",
+      "m": "audio/m/cn13.mp3"
+    },
+    "cn14": {
+      "f": "audio/f/cn14.mp3",
+      "m": "audio/m/cn14.mp3"
+    },
+    "bn11": {
+      "f": "audio/f/bn11.mp3",
+      "m": "audio/m/bn11.mp3"
+    },
+    "bn12": {
+      "f": "audio/f/bn12.mp3",
+      "m": "audio/m/bn12.mp3"
+    },
+    "bn13": {
+      "f": "audio/f/bn13.mp3",
+      "m": "audio/m/bn13.mp3"
+    },
+    "bn14": {
+      "f": "audio/f/bn14.mp3",
+      "m": "audio/m/bn14.mp3"
+    },
+    "cs11": {
+      "f": "audio/f/cs11.mp3",
+      "m": "audio/m/cs11.mp3"
+    },
+    "cs12": {
+      "f": "audio/f/cs12.mp3",
+      "m": "audio/m/cs12.mp3"
+    },
+    "cs13": {
+      "f": "audio/f/cs13.mp3",
+      "m": "audio/m/cs13.mp3"
+    },
+    "cs14": {
+      "f": "audio/f/cs14.mp3",
+      "m": "audio/m/cs14.mp3"
+    },
+    "cs15": {
+      "f": "audio/f/cs15.mp3",
+      "m": "audio/m/cs15.mp3"
+    },
+    "nr11": {
+      "f": "audio/f/nr11.mp3",
+      "m": "audio/m/nr11.mp3"
+    },
+    "nr12": {
+      "f": "audio/f/nr12.mp3",
+      "m": "audio/m/nr12.mp3"
+    },
+    "nr13": {
+      "f": "audio/f/nr13.mp3",
+      "m": "audio/m/nr13.mp3"
+    },
+    "nr14": {
+      "f": "audio/f/nr14.mp3",
+      "m": "audio/m/nr14.mp3"
+    },
+    "nr15": {
+      "f": "audio/f/nr15.mp3",
+      "m": "audio/m/nr15.mp3"
+    },
+    "hl11": {
+      "f": "audio/f/hl11.mp3",
+      "m": "audio/m/hl11.mp3"
+    },
+    "hl12": {
+      "f": "audio/f/hl12.mp3",
+      "m": "audio/m/hl12.mp3"
+    },
+    "hl13": {
+      "f": "audio/f/hl13.mp3",
+      "m": "audio/m/hl13.mp3"
+    },
+    "hl14": {
+      "f": "audio/f/hl14.mp3",
+      "m": "audio/m/hl14.mp3"
+    },
+    "hl15": {
+      "f": "audio/f/hl15.mp3",
+      "m": "audio/m/hl15.mp3"
     }
   },
   "byText": {
@@ -2302,6 +2802,506 @@ export const AUDIO_MANIFEST = {
     "条件不错！那入住后帮我一起办一下外国人住宿登记可以吗？": {
       "f": "audio/d/housing-living_3.mp3",
       "m": "audio/d/housing-living_3.mp3"
+    },
+    "不好意思，您刚才说什么？能再说一遍吗？": {
+      "f": "audio/f/sb11.mp3",
+      "m": "audio/m/sb11.mp3"
+    },
+    "请问，您能帮我写一下或者发我微信吗？": {
+      "f": "audio/f/sb12.mp3",
+      "m": "audio/m/sb12.mp3"
+    },
+    "打扰一下，附近有便利店吗？走过去远不远？": {
+      "f": "audio/f/sb13.mp3",
+      "m": "audio/m/sb13.mp3"
+    },
+    "不好意思，请问现在几点了？": {
+      "f": "audio/f/sb14.mp3",
+      "m": "audio/m/sb14.mp3"
+    },
+    "抱歉，我今天不太方便，改天再说吧。": {
+      "f": "audio/f/sb15.mp3",
+      "m": "audio/m/sb15.mp3"
+    },
+    "不好意思，刚才是我看错了，真对不住！": {
+      "f": "audio/f/sb16.mp3",
+      "m": "audio/m/sb16.mp3"
+    },
+    "你好，我们提前订了位，姓金，两位。": {
+      "f": "audio/f/rs11.mp3",
+      "m": "audio/m/rs11.mp3"
+    },
+    "请问，有靠窗或者安静一点儿的位子吗？": {
+      "f": "audio/f/rs12.mp3",
+      "m": "audio/m/rs12.mp3"
+    },
+    "不好意思，我不吃牛肉，这道菜里有牛肉吗？": {
+      "f": "audio/f/rs13.mp3",
+      "m": "audio/m/rs13.mp3"
+    },
+    "服务员，麻烦再加一份米饭，谢谢！": {
+      "f": "audio/f/rs14.mp3",
+      "m": "audio/m/rs14.mp3"
+    },
+    "不好意思，我们点的菜还没齐，麻烦催一下。": {
+      "f": "audio/f/rs15.mp3",
+      "m": "audio/m/rs15.mp3"
+    },
+    "这个汤可以免费加汤吗？": {
+      "f": "audio/f/rs16.mp3",
+      "m": "audio/m/rs16.mp3"
+    },
+    "不好意思，有低因咖啡吗？晚上喝怕睡不着。": {
+      "f": "audio/f/cf11.mp3",
+      "m": "audio/m/cf11.mp3"
+    },
+    "我在这儿喝，请问有带插座的座位吗？": {
+      "f": "audio/f/cf12.mp3",
+      "m": "audio/m/cf12.mp3"
+    },
+    "请问，这款奶茶喝起来会很甜吗？": {
+      "f": "audio/f/cf13.mp3",
+      "m": "audio/m/cf13.mp3"
+    },
+    "不好意思，我刚才点的是去冰，这杯有冰块。": {
+      "f": "audio/f/cf14.mp3",
+      "m": "audio/m/cf14.mp3"
+    },
+    "麻烦帮我分两个杯子装，谢谢！": {
+      "f": "audio/f/cf15.mp3",
+      "m": "audio/m/cf15.mp3"
+    },
+    "我用小程序提前下单了，来取一下。": {
+      "f": "audio/f/cf16.mp3",
+      "m": "audio/m/cf16.mp3"
+    },
+    "不好意思，麻烦给我拿两串关东煮，加点儿汤。": {
+      "f": "audio/f/cd11.mp3",
+      "m": "audio/m/cd11.mp3"
+    },
+    "不好意思，请问这儿可以借充电宝吗？": {
+      "f": "audio/f/cd12.mp3",
+      "m": "audio/m/cd12.mp3"
+    },
+    "师傅，不好意思我填错地址了，能改送到旁边那栋楼吗？": {
+      "f": "audio/f/cd13.mp3",
+      "m": "audio/m/cd13.mp3"
+    },
+    "不好意思，小票不用了，谢谢！": {
+      "f": "audio/f/cd14.mp3",
+      "m": "audio/m/cd14.mp3"
+    },
+    "外卖送晚了没关系，您路上慢点儿骑，注意安全！": {
+      "f": "audio/f/cd15.mp3",
+      "m": "audio/m/cd15.mp3"
+    },
+    "请问，这个便当盒能直接放微波炉里吗？": {
+      "f": "audio/f/cd16.mp3",
+      "m": "audio/m/cd16.mp3"
+    },
+    "阿姨，这草莓新鲜吗？能先尝一颗吗？": {
+      "f": "audio/f/mm11.mp3",
+      "m": "audio/m/mm11.mp3"
+    },
+    "少称点儿就行，我一个人吃不了那么多。": {
+      "f": "audio/f/mm12.mp3",
+      "m": "audio/m/mm12.mp3"
+    },
+    "麻烦帮我把这条鱼收拾干净，去鳞去内脏。": {
+      "f": "audio/f/mm13.mp3",
+      "m": "audio/m/mm13.mp3"
+    },
+    "不好意思，冰袋可以给我两个吗？我路上要走半小时。": {
+      "f": "audio/f/mm14.mp3",
+      "m": "audio/m/mm14.mp3"
+    },
+    "请问，购物车在哪儿推？需要投币吗？": {
+      "f": "audio/f/mm15.mp3",
+      "m": "audio/m/mm15.mp3"
+    },
+    "麻烦问一下，这款牛奶还有生产日期更新鲜的吗？": {
+      "f": "audio/f/mm16.mp3",
+      "m": "audio/m/mm16.mp3"
+    },
+    "不好意思，我坐过站了，对面坐回去对吧？": {
+      "f": "audio/f/tr11.mp3",
+      "m": "audio/m/tr11.mp3"
+    },
+    "请问，从这儿到三里屯还得坐几站？": {
+      "f": "audio/f/tr12.mp3",
+      "m": "audio/m/tr12.mp3"
+    },
+    "请问，带大行李的话，直梯在哪边？": {
+      "f": "audio/f/tr13.mp3",
+      "m": "audio/m/tr13.mp3"
+    },
+    "不好意思，我的二维码刷不过去，能帮我看一下吗？": {
+      "f": "audio/f/tr14.mp3",
+      "m": "audio/m/tr14.mp3"
+    },
+    "麻烦问一下，买单程票怎么在机器上操作？": {
+      "f": "audio/f/tr15.mp3",
+      "m": "audio/m/tr15.mp3"
+    },
+    "请问，换乘十号线往哪个方向走？": {
+      "f": "audio/f/tr16.mp3",
+      "m": "audio/m/tr16.mp3"
+    },
+    "请问，充电宝和电脑需要单独拿出来过安检吗？": {
+      "f": "audio/f/ap11.mp3",
+      "m": "audio/m/ap11.mp3"
+    },
+    "不好意思，我行李超重了一点儿，能拿出来放随身包里吗？": {
+      "f": "audio/f/ap12.mp3",
+      "m": "audio/m/ap12.mp3"
+    },
+    "请问，国际中转要重新取行李再托运吗？": {
+      "f": "audio/f/ap13.mp3",
+      "m": "audio/m/ap13.mp3"
+    },
+    "不好意思，我赶时间，能走快速通道吗？": {
+      "f": "audio/f/ap14.mp3",
+      "m": "audio/m/ap14.mp3"
+    },
+    "请问，航班延误了的话，怎么改签下一班？": {
+      "f": "audio/f/ap15.mp3",
+      "m": "audio/m/ap15.mp3"
+    },
+    "您好，我来办离境退税，这是退税单和购物小票。": {
+      "f": "audio/f/ap16.mp3",
+      "m": "audio/m/ap16.mp3"
+    },
+    "您好，我用护照预约的门票，直接刷护照进吗？": {
+      "f": "audio/f/sg11.mp3",
+      "m": "audio/m/sg11.mp3"
+    },
+    "不好意思，请问能帮我们多拍两张竖屏的吗？": {
+      "f": "audio/f/sg12.mp3",
+      "m": "audio/m/sg12.mp3"
+    },
+    "请问，景区里面有存包的地方吗？怎么收费？": {
+      "f": "audio/f/sg13.mp3",
+      "m": "audio/m/sg13.mp3"
+    },
+    "请问，这一圈逛下来大概要多久？": {
+      "f": "audio/f/sg14.mp3",
+      "m": "audio/m/sg14.mp3"
+    },
+    "谢谢，我们自己逛就行，不需要导游。": {
+      "f": "audio/f/sg15.mp3",
+      "m": "audio/m/sg15.mp3"
+    },
+    "请问，今天傍晚有灯光秀或者演出吗？几点开始？": {
+      "f": "audio/f/sg16.mp3",
+      "m": "audio/m/sg16.mp3"
+    },
+    "不好意思，这件袖子有点儿长，商场有免费改衣服务吗？": {
+      "f": "audio/f/ds11.mp3",
+      "m": "audio/m/ds11.mp3"
+    },
+    "这款断码了的话，能帮我看看附近门店还有货吗？": {
+      "f": "audio/f/ds12.mp3",
+      "m": "audio/m/ds12.mp3"
+    },
+    "我想先在手上试一下色号，这个有试用装吗？": {
+      "f": "audio/f/ds13.mp3",
+      "m": "audio/m/ds13.mp3"
+    },
+    "不好意思，我再逛逛对比一下，一会儿再回来。": {
+      "f": "audio/f/ds14.mp3",
+      "m": "audio/m/ds14.mp3"
+    },
+    "请问，买完东西可以顺便积分抵扣停车费吗？": {
+      "f": "audio/f/ds15.mp3",
+      "m": "audio/m/ds15.mp3"
+    },
+    "老板，我买三个，能不能再少算一点儿？": {
+      "f": "audio/f/ps11.mp3",
+      "m": "audio/m/ps11.mp3"
+    },
+    "不好意思，刚才好像重复扣款了，您帮我查一下。": {
+      "f": "audio/f/ps12.mp3",
+      "m": "audio/m/ps12.mp3"
+    },
+    "请问，可以分开付吗？我们各付各的。": {
+      "f": "audio/f/ps13.mp3",
+      "m": "audio/m/ps13.mp3"
+    },
+    "老板，您这儿能开电子发票吗？我扫码填抬头。": {
+      "f": "audio/f/ps14.mp3",
+      "m": "audio/m/ps14.mp3"
+    },
+    "刚才付完款发现不太合适，现在能退吗？": {
+      "f": "audio/f/ps15.mp3",
+      "m": "audio/m/ps15.mp3"
+    },
+    "师傅，麻烦帮我开一下后备箱，我有行李箱。": {
+      "f": "audio/f/trc11.mp3",
+      "m": "audio/m/trc11.mp3"
+    },
+    "师傅，车里有点儿闷，能把空调调低一点儿或者开点儿窗吗？": {
+      "f": "audio/f/trc12.mp3",
+      "m": "audio/m/trc12.mp3"
+    },
+    "师傅，我就在地铁站B口旁边等您，穿白色外套。": {
+      "f": "audio/f/trc13.mp3",
+      "m": "audio/m/trc13.mp3"
+    },
+    "师傅，我刚才好像把雨伞落在您车上了，能帮我看看后座吗？": {
+      "f": "audio/f/trc14.mp3",
+      "m": "audio/m/trc14.mp3"
+    },
+    "不好意思，麻烦等我两分钟，我朋友马上就下来了。": {
+      "f": "audio/f/trc15.mp3",
+      "m": "audio/m/trc15.mp3"
+    },
+    "你好，我想把预订改晚一天，或者续住一晚可以吗？": {
+      "f": "audio/f/ht11.mp3",
+      "m": "audio/m/ht11.mp3"
+    },
+    "你好，房间隔音有点儿差，能帮我换一间高楼层的吗？": {
+      "f": "audio/f/ht12.mp3",
+      "m": "audio/m/ht12.mp3"
+    },
+    "麻烦帮我打扫一下房间，顺便换一下毛巾和牙刷。": {
+      "f": "audio/f/ht13.mp3",
+      "m": "audio/m/ht13.mp3"
+    },
+    "你好，麻烦帮我叫机器人把外卖送到806房间。": {
+      "f": "audio/f/ht14.mp3",
+      "m": "audio/m/ht14.mp3"
+    },
+    "请问，酒店有自助洗衣房吗？在几楼？": {
+      "f": "audio/f/ht15.mp3",
+      "m": "audio/m/ht15.mp3"
+    },
+    "老师，这门课期末怎么考核？平时成绩占多少？": {
+      "f": "audio/f/sc11.mp3",
+      "m": "audio/m/sc11.mp3"
+    },
+    "同学，请问这间教室现在有人上课吗？能自习吗？": {
+      "f": "audio/f/sc12.mp3",
+      "m": "audio/m/sc12.mp3"
+    },
+    "老师，我下周有个活动，想调一下发表顺序可以吗？": {
+      "f": "audio/f/sc13.mp3",
+      "m": "audio/m/sc13.mp3"
+    },
+    "不好意思，校园卡余额不足了，在哪儿充值？": {
+      "f": "audio/f/sc14.mp3",
+      "m": "audio/m/sc14.mp3"
+    },
+    "请问，选课系统卡住了，退课截止到哪天？": {
+      "f": "audio/f/sc15.mp3",
+      "m": "audio/m/sc15.mp3"
+    },
+    "不好意思，我临时有点儿事，咱们把时间往后挪半小时行吗？": {
+      "f": "audio/f/fs11.mp3",
+      "m": "audio/m/fs11.mp3"
+    },
+    "你朋友圈发的那个地方看着真不错，是在哪儿啊？": {
+      "f": "audio/f/fs12.mp3",
+      "m": "audio/m/fs12.mp3"
+    },
+    "别见外，有什么需要帮忙的尽管开口！": {
+      "f": "audio/f/fs13.mp3",
+      "m": "audio/m/fs13.mp3"
+    },
+    "你最近在追什么剧？有没有好看的推荐一下？": {
+      "f": "audio/f/fs14.mp3",
+      "m": "audio/m/fs14.mp3"
+    },
+    "实在不好意思，我今晚真走不开，下次我一定请客！": {
+      "f": "audio/f/fs15.mp3",
+      "m": "audio/m/fs15.mp3"
+    },
+    "你好，我的银行卡被锁了，需要带护照来解锁吗？": {
+      "f": "audio/f/bt11.mp3",
+      "m": "audio/m/bt11.mp3"
+    },
+    "不好意思，我想把手机套餐换成一个更便宜的保号套餐。": {
+      "f": "audio/f/bt12.mp3",
+      "m": "audio/m/bt12.mp3"
+    },
+    "你好，我要寄国际快递回韩国，哪些东西不能寄？": {
+      "f": "audio/f/bt13.mp3",
+      "m": "audio/m/bt13.mp3"
+    },
+    "麻烦帮我查一下转账限额，为什么今天转不过去？": {
+      "f": "audio/f/bt14.mp3",
+      "m": "audio/m/bt14.mp3"
+    },
+    "不好意思，我收到的快递显示已签收，但我没找到。": {
+      "f": "audio/f/bt15.mp3",
+      "m": "audio/m/bt15.mp3"
+    },
+    "你好，我想把预约改到明天下午三点，可以吗？": {
+      "f": "audio/f/ll11.mp3",
+      "m": "audio/m/ll11.mp3"
+    },
+    "我想剪个照片里这样的发型，发尾稍微打薄一点儿。": {
+      "f": "audio/f/ll12.mp3",
+      "m": "audio/m/ll12.mp3"
+    },
+    "不好意思，这次只需要洗剪吹，不用烫也不用染。": {
+      "f": "audio/f/ll13.mp3",
+      "m": "audio/m/ll13.mp3"
+    },
+    "师傅，按完足疗大概需要多长时间？房间里有热水喝吗？": {
+      "f": "audio/f/ll14.mp3",
+      "m": "audio/m/ll14.mp3"
+    },
+    "请问，这场电影是原声中文字幕的吗？": {
+      "f": "audio/f/ll15.mp3",
+      "m": "audio/m/ll15.mp3"
+    },
+    "你好，我想买点儿止痛药和创可贴，还有退烧贴吗？": {
+      "f": "audio/f/he11.mp3",
+      "m": "audio/m/he11.mp3"
+    },
+    "医生，吃这个药期间需要注意什么？忌口吗？": {
+      "f": "audio/f/he12.mp3",
+      "m": "audio/m/he12.mp3"
+    },
+    "不好意思，我胃不太舒服，一直反酸胀气。": {
+      "f": "audio/f/he13.mp3",
+      "m": "audio/m/he13.mp3"
+    },
+    "请问，交完费以后去哪个窗口取药？": {
+      "f": "audio/f/he14.mp3",
+      "m": "audio/m/he14.mp3"
+    },
+    "不好意思，我有点儿头晕，能先让我坐一下吗？": {
+      "f": "audio/f/he15.mp3",
+      "m": "audio/m/he15.mp3"
+    },
+    "今天市场情绪不错，资金主要往科技板块流。": {
+      "f": "audio/f/st11.mp3",
+      "m": "audio/m/st11.mp3"
+    },
+    "最近人民币汇率波动挺大的，换汇得看准时机。": {
+      "f": "audio/f/st12.mp3",
+      "m": "audio/m/st12.mp3"
+    },
+    "这波涨得太急了，先落袋为安，减一点儿仓位。": {
+      "f": "audio/f/st13.mp3",
+      "m": "audio/m/st13.mp3"
+    },
+    "长远来看还是得看基本面，别光听小道消息。": {
+      "f": "audio/f/st14.mp3",
+      "m": "audio/m/st14.mp3"
+    },
+    "不好意思，刚才网络卡了一下，能麻烦您重复一下最后那句吗？": {
+      "f": "audio/f/om11.mp3",
+      "m": "audio/m/om11.mp3"
+    },
+    "这个问题我先记下来，查完数据后下午答复您。": {
+      "f": "audio/f/om12.mp3",
+      "m": "audio/m/om12.mp3"
+    },
+    "这个方案的风险点我们最好提前做个预案。": {
+      "f": "audio/f/om13.mp3",
+      "m": "audio/m/om13.mp3"
+    },
+    "我原则上同意，不过上线时间是不是太赶了？": {
+      "f": "audio/f/om14.mp3",
+      "m": "audio/m/om14.mp3"
+    },
+    "大家还有没有要补充的？没有的话今天先散会。": {
+      "f": "audio/f/om15.mp3",
+      "m": "audio/m/om15.mp3"
+    },
+    "不好意思，原定周三的会议我们这边临时有冲突，能改到周四吗？": {
+      "f": "audio/f/cn11.mp3",
+      "m": "audio/m/cn11.mp3"
+    },
+    "为了避免后面产生误解，咱们把交付标准写进附件里吧。": {
+      "f": "audio/f/cn12.mp3",
+      "m": "audio/m/cn12.mp3"
+    },
+    "请问贵司的付款周期一般是月结还是按节点付？": {
+      "f": "audio/f/cn13.mp3",
+      "m": "audio/m/cn13.mp3"
+    },
+    "这个价格目前我们实在做不到，不过可以在售后服务上多支持您。": {
+      "f": "audio/f/cn14.mp3",
+      "m": "audio/m/cn14.mp3"
+    },
+    "实在不好意思，我酒量不太行，这杯我意思一下！": {
+      "f": "audio/f/bn11.mp3",
+      "m": "audio/m/bn11.mp3"
+    },
+    "您看大家口味偏清淡还是能吃辣？我来点菜。": {
+      "f": "audio/f/bn12.mp3",
+      "m": "audio/m/bn12.mp3"
+    },
+    "今天让您破费了，下回来首尔一定让我尽地主之谊！": {
+      "f": "audio/f/bn13.mp3",
+      "m": "audio/m/bn13.mp3"
+    },
+    "我来帮大家拉个群吧，后面沟通起来更方便。": {
+      "f": "audio/f/bn14.mp3",
+      "m": "audio/m/bn14.mp3"
+    },
+    "我刚收到包裹，打开一看里面的东西压坏了。": {
+      "f": "audio/f/cs11.mp3",
+      "m": "audio/m/cs11.mp3"
+    },
+    "刚才提前说好了不含这个费用，为什么最后又加上了？": {
+      "f": "audio/f/cs12.mp3",
+      "m": "audio/m/cs12.mp3"
+    },
+    "我理解你们现在很忙，但也请给我一个明确的处理时间。": {
+      "f": "audio/f/cs13.mp3",
+      "m": "audio/m/cs13.mp3"
+    },
+    "不好意思，这道菜里面有根头发，麻烦帮我们退掉吧。": {
+      "f": "audio/f/cs14.mp3",
+      "m": "audio/m/cs14.mp3"
+    },
+    "麻烦您把售后客服的联系方式给我一下，谢谢。": {
+      "f": "audio/f/cs15.mp3",
+      "m": "audio/m/cs15.mp3"
+    },
+    "行啊，这主意不错，就按你说的办！": {
+      "f": "audio/f/nr11.mp3",
+      "m": "audio/m/nr11.mp3"
+    },
+    "可不是嘛！我早就觉得会这样。": {
+      "f": "audio/f/nr12.mp3",
+      "m": "audio/m/nr12.mp3"
+    },
+    "别急别急，一步一步来，总会有办法的。": {
+      "f": "audio/f/nr13.mp3",
+      "m": "audio/m/nr13.mp3"
+    },
+    "说真的，这事儿我心里也没底。": {
+      "f": "audio/f/nr14.mp3",
+      "m": "audio/m/nr14.mp3"
+    },
+    "好家伙，你这效率也太高了吧！": {
+      "f": "audio/f/nr15.mp3",
+      "m": "audio/m/nr15.mp3"
+    },
+    "请问，这套房子水电燃气费是民用标准还是商用标准？": {
+      "f": "audio/f/hl11.mp3",
+      "m": "audio/m/hl11.mp3"
+    },
+    "房东您好，我想提前一个月退租，合同里违约金怎么算？": {
+      "f": "audio/f/hl12.mp3",
+      "m": "audio/m/hl12.mp3"
+    },
+    "你好，小区物业吗？我家门锁没电打不开了，能派人来看看吗？": {
+      "f": "audio/f/hl13.mp3",
+      "m": "audio/m/hl13.mp3"
+    },
+    "请问，宽带可以自己装吗？还是房子里原本就带网络？": {
+      "f": "audio/f/hl14.mp3",
+      "m": "audio/m/hl14.mp3"
+    },
+    "麻烦在签合同前，把现有的家具和家电清单核对一遍。": {
+      "f": "audio/f/hl15.mp3",
+      "m": "audio/m/hl15.mp3"
     }
   },
   "dialogues": {
@@ -2975,7 +3975,264 @@ export const AUDIO_MANIFEST = {
     "垃圾分类": "audio/w/w_8545c2eeae.mp3",
     "快递柜": "audio/w/w_2eb93978b6.mp3",
     "验收": "audio/w/w_ac670b1dfb.mp3",
-    "原路退回": "audio/w/w_88aa765d2d.mp3"
+    "原路退回": "audio/w/w_88aa765d2d.mp3",
+    "刚才": "audio/w/w_4b756cba61.mp3",
+    "再说一遍": "audio/w/w_4415e0312d.mp3",
+    "写一下": "audio/w/w_69e267d62a.mp3",
+    "便利店": "audio/w/w_77256a3ded.mp3",
+    "走过去": "audio/w/w_72a9300469.mp3",
+    "几点了": "audio/w/w_93d4b9bc93.mp3",
+    "抱歉": "audio/w/w_8b09d367da.mp3",
+    "不太方便": "audio/w/w_f903d4bbe9.mp3",
+    "改天": "audio/w/w_16aef237b7.mp3",
+    "看错了": "audio/w/w_8bff5afb9c.mp3",
+    "对不住": "audio/w/w_b1e9aa23a8.mp3",
+    "提前": "audio/w/w_10ab23cd1c.mp3",
+    "订了位": "audio/w/w_26f326e7e9.mp3",
+    "两位": "audio/w/w_5c96c6ef36.mp3",
+    "位子": "audio/w/w_29988a1688.mp3",
+    "牛肉": "audio/w/w_282ddc8786.mp3",
+    "这道菜": "audio/w/w_9a8777da99.mp3",
+    "米饭": "audio/w/w_edfec00f07.mp3",
+    "还没齐": "audio/w/w_56ea60609b.mp3",
+    "催一下": "audio/w/w_67de6806c7.mp3",
+    "免费": "audio/w/w_aa2c914024.mp3",
+    "加汤": "audio/w/w_fc66894b09.mp3",
+    "低因咖啡": "audio/w/w_78b7ad58e7.mp3",
+    "睡不着": "audio/w/w_c7f3c49b91.mp3",
+    "在这儿喝": "audio/w/w_8931ff58ce.mp3",
+    "插座": "audio/w/w_72b0fac09e.mp3",
+    "奶茶": "audio/w/w_90293ea702.mp3",
+    "喝起来": "audio/w/w_7c8d3be151.mp3",
+    "冰块": "audio/w/w_8f34100959.mp3",
+    "分两个": "audio/w/w_cf1adb40c9.mp3",
+    "杯子": "audio/w/w_51baa713ed.mp3",
+    "小程序": "audio/w/w_0ed5103f88.mp3",
+    "下单": "audio/w/w_423da4b1ef.mp3",
+    "取一下": "audio/w/w_8729c47b69.mp3",
+    "两串": "audio/w/w_1488ec445e.mp3",
+    "关东煮": "audio/w/w_e2453bf8cb.mp3",
+    "加点儿汤": "audio/w/w_69a8516051.mp3",
+    "借": "audio/w/w_03a60113f9.mp3",
+    "充电宝": "audio/w/w_935fb38c86.mp3",
+    "填错": "audio/w/w_788a88d038.mp3",
+    "地址": "audio/w/w_7650487a87.mp3",
+    "小票": "audio/w/w_57239d1003.mp3",
+    "注意安全": "audio/w/w_335458c971.mp3",
+    "便当盒": "audio/w/w_793db36ff1.mp3",
+    "直接": "audio/w/w_656e4ee388.mp3",
+    "草莓": "audio/w/w_4e9244f80e.mp3",
+    "新鲜": "audio/w/w_0ec6e913a8.mp3",
+    "尝一颗": "audio/w/w_352b7d8de9.mp3",
+    "少称点儿": "audio/w/w_4d857b1f89.mp3",
+    "吃不了": "audio/w/w_3c288da0b0.mp3",
+    "收拾干净": "audio/w/w_5484fce856.mp3",
+    "去鳞": "audio/w/w_b177e9fefa.mp3",
+    "内脏": "audio/w/w_c3f3861d0e.mp3",
+    "冰袋": "audio/w/w_b6efa63b30.mp3",
+    "半小时": "audio/w/w_2f5535d595.mp3",
+    "购物车": "audio/w/w_c017be6fbc.mp3",
+    "投币": "audio/w/w_32eb618630.mp3",
+    "生产日期": "audio/w/w_ef507d4733.mp3",
+    "坐过站": "audio/w/w_06e2ac7254.mp3",
+    "对面": "audio/w/w_60cf15687e.mp3",
+    "还得": "audio/w/w_5cf1ac1f5d.mp3",
+    "几站": "audio/w/w_b1d8b4f746.mp3",
+    "大行李": "audio/w/w_de7f4593c7.mp3",
+    "直梯": "audio/w/w_7f4ffe5604.mp3",
+    "二维码": "audio/w/w_22b03c024d.mp3",
+    "刷不过去": "audio/w/w_507d3ad50d.mp3",
+    "单程票": "audio/w/w_790ccdaf99.mp3",
+    "操作": "audio/w/w_2b6bc0f293.mp3",
+    "单独": "audio/w/w_3cb7d0d382.mp3",
+    "过安检": "audio/w/w_0f7b81fb9e.mp3",
+    "超重": "audio/w/w_04902e4d1e.mp3",
+    "随身包": "audio/w/w_f898daec93.mp3",
+    "中转": "audio/w/w_8224cd809d.mp3",
+    "重新": "audio/w/w_2d44b725d2.mp3",
+    "赶时间": "audio/w/w_2344b5070c.mp3",
+    "快速通道": "audio/w/w_b48c6d9f0d.mp3",
+    "航班": "audio/w/w_fa3ddbe54c.mp3",
+    "改签": "audio/w/w_a584fc6487.mp3",
+    "下一班": "audio/w/w_8be88b38e6.mp3",
+    "退税单": "audio/w/w_87c7acae02.mp3",
+    "预约": "audio/w/w_26ad89d159.mp3",
+    "多拍两张": "audio/w/w_916c466c6a.mp3",
+    "竖屏": "audio/w/w_3f34892d9f.mp3",
+    "存包": "audio/w/w_350f608723.mp3",
+    "收费": "audio/w/w_b00379d1b0.mp3",
+    "一圈": "audio/w/w_1ad431d384.mp3",
+    "逛下来": "audio/w/w_32ad4727b6.mp3",
+    "多久": "audio/w/w_e07fbaedda.mp3",
+    "自己逛": "audio/w/w_a897cd1df9.mp3",
+    "导游": "audio/w/w_76a92bc2e2.mp3",
+    "傍晚": "audio/w/w_2b92ab482a.mp3",
+    "灯光秀": "audio/w/w_62d341444d.mp3",
+    "演出": "audio/w/w_7a478806e1.mp3",
+    "袖子": "audio/w/w_a25faf3ed5.mp3",
+    "改衣": "audio/w/w_7cb1fc4ef9.mp3",
+    "断码": "audio/w/w_b6b72df318.mp3",
+    "门店": "audio/w/w_a7da92344c.mp3",
+    "有货": "audio/w/w_72c0c7b8a5.mp3",
+    "色号": "audio/w/w_e16ae557df.mp3",
+    "试用装": "audio/w/w_612a2f2203.mp3",
+    "对比一下": "audio/w/w_29c877d0f3.mp3",
+    "一会儿": "audio/w/w_ed88192c19.mp3",
+    "顺便": "audio/w/w_efcf4a3e70.mp3",
+    "抵扣": "audio/w/w_3724bd5a21.mp3",
+    "停车费": "audio/w/w_190d1d3227.mp3",
+    "少算": "audio/w/w_6b9c3ef7a3.mp3",
+    "一点儿": "audio/w/w_796019f7b0.mp3",
+    "重复": "audio/w/w_33e3c0d279.mp3",
+    "扣款": "audio/w/w_b99e706a8b.mp3",
+    "分开付": "audio/w/w_5dd0c62173.mp3",
+    "各付各的": "audio/w/w_f707f4c24a.mp3",
+    "电子发票": "audio/w/w_ac84ee557c.mp3",
+    "抬头": "audio/w/w_23f558ee24.mp3",
+    "付完款": "audio/w/w_267e954208.mp3",
+    "不太合适": "audio/w/w_28bbe270b4.mp3",
+    "后备箱": "audio/w/w_9c7f03cd47.mp3",
+    "有点儿闷": "audio/w/w_1ee7f689c7.mp3",
+    "调低": "audio/w/w_7bde48e462.mp3",
+    "等您": "audio/w/w_35b0facc66.mp3",
+    "白色外套": "audio/w/w_d4e487a185.mp3",
+    "雨伞": "audio/w/w_3bd9d5ab6c.mp3",
+    "后座": "audio/w/w_34991cc7f9.mp3",
+    "两分钟": "audio/w/w_8113cf86e4.mp3",
+    "下来": "audio/w/w_d6df874e42.mp3",
+    "预订": "audio/w/w_95961dd806.mp3",
+    "续住": "audio/w/w_239947867f.mp3",
+    "一晚": "audio/w/w_7cf973a857.mp3",
+    "换一间": "audio/w/w_a2537d9cc8.mp3",
+    "高楼层": "audio/w/w_b6212895ea.mp3",
+    "打扫": "audio/w/w_f820332191.mp3",
+    "毛巾": "audio/w/w_83fb7476dd.mp3",
+    "牙刷": "audio/w/w_e2ebdc4640.mp3",
+    "机器人": "audio/w/w_1f09759187.mp3",
+    "送到": "audio/w/w_a2262e8f2d.mp3",
+    "自助洗衣房": "audio/w/w_a2a775e1e3.mp3",
+    "几楼": "audio/w/w_ed71d4cf88.mp3",
+    "考核": "audio/w/w_9a16bdd154.mp3",
+    "平时成绩": "audio/w/w_0f2db36331.mp3",
+    "教室": "audio/w/w_28c2fc3de8.mp3",
+    "自习": "audio/w/w_88b63d526a.mp3",
+    "活动": "audio/w/w_36c6f572a0.mp3",
+    "发表顺序": "audio/w/w_19f05c4481.mp3",
+    "校园卡": "audio/w/w_3572239e8f.mp3",
+    "余额不足": "audio/w/w_b8d8765bc1.mp3",
+    "充值": "audio/w/w_e50663b283.mp3",
+    "选课": "audio/w/w_620329750a.mp3",
+    "卡住了": "audio/w/w_22b5141536.mp3",
+    "退课": "audio/w/w_7910f0c81f.mp3",
+    "临时": "audio/w/w_596fceac19.mp3",
+    "往后挪": "audio/w/w_fac1b7a23e.mp3",
+    "朋友圈": "audio/w/w_d3de57b2ea.mp3",
+    "真不错": "audio/w/w_1703324cee.mp3",
+    "别见外": "audio/w/w_1046087dc5.mp3",
+    "尽管开口": "audio/w/w_ab7ecf8fc6.mp3",
+    "最近": "audio/w/w_046c6233e0.mp3",
+    "推荐": "audio/w/w_3f9810121c.mp3",
+    "走不开": "audio/w/w_49ff1f74af.mp3",
+    "请客": "audio/w/w_538add1c8a.mp3",
+    "银行卡": "audio/w/w_77426762f5.mp3",
+    "解锁": "audio/w/w_fa7ffa2d21.mp3",
+    "保号套餐": "audio/w/w_7aa23db6fa.mp3",
+    "国际快递": "audio/w/w_fc588bd7d1.mp3",
+    "哪些": "audio/w/w_67a0d348c5.mp3",
+    "转账限额": "audio/w/w_494220e22d.mp3",
+    "转不过去": "audio/w/w_c08938f8e3.mp3",
+    "已签收": "audio/w/w_7c5e97eb88.mp3",
+    "改到": "audio/w/w_a8782b0a0e.mp3",
+    "明天下午": "audio/w/w_de2bc17571.mp3",
+    "发型": "audio/w/w_58c82b154b.mp3",
+    "打薄": "audio/w/w_3572064103.mp3",
+    "洗剪吹": "audio/w/w_93efd54b3f.mp3",
+    "烫": "audio/w/w_2f5c763829.mp3",
+    "染": "audio/w/w_1730e41503.mp3",
+    "足疗": "audio/w/w_d4121a6c3c.mp3",
+    "热水": "audio/w/w_14fecfe93b.mp3",
+    "原声": "audio/w/w_0dcc5da81b.mp3",
+    "字幕": "audio/w/w_a8c3cc44b5.mp3",
+    "止痛药": "audio/w/w_02d7f3565f.mp3",
+    "创可贴": "audio/w/w_b1594546d8.mp3",
+    "退烧贴": "audio/w/w_b0c8653c4d.mp3",
+    "期间": "audio/w/w_2f4339d59b.mp3",
+    "忌口": "audio/w/w_3a015ab85b.mp3",
+    "反酸": "audio/w/w_9e14d4a169.mp3",
+    "胀气": "audio/w/w_f2b7301cf1.mp3",
+    "交完费": "audio/w/w_f6466a0018.mp3",
+    "窗口": "audio/w/w_5e68f5916f.mp3",
+    "取药": "audio/w/w_41c022b7c3.mp3",
+    "头晕": "audio/w/w_2cfa965789.mp3",
+    "坐一下": "audio/w/w_f8beab8d7c.mp3",
+    "市场情绪": "audio/w/w_d56e9e72f9.mp3",
+    "板块": "audio/w/w_4e346e6f8a.mp3",
+    "换汇": "audio/w/w_c56dcc3cbb.mp3",
+    "时机": "audio/w/w_7ad8931a44.mp3",
+    "落袋为安": "audio/w/w_f3ff463d26.mp3",
+    "基本面": "audio/w/w_e70d665e1f.mp3",
+    "小道消息": "audio/w/w_6a7bbdd6b7.mp3",
+    "网络": "audio/w/w_7ddbe15c84.mp3",
+    "重复一下": "audio/w/w_3f521bf2c5.mp3",
+    "记下来": "audio/w/w_5488adbe41.mp3",
+    "答复": "audio/w/w_49bb136cd7.mp3",
+    "风险点": "audio/w/w_3d13361807.mp3",
+    "预案": "audio/w/w_8835fb6428.mp3",
+    "原则上": "audio/w/w_2dd4b23d0d.mp3",
+    "上线": "audio/w/w_879eb99c7b.mp3",
+    "散会": "audio/w/w_4818005fed.mp3",
+    "原定": "audio/w/w_2f4d0a7401.mp3",
+    "冲突": "audio/w/w_93190be9d6.mp3",
+    "误解": "audio/w/w_cc6558bcc9.mp3",
+    "交付标准": "audio/w/w_943f7f2a68.mp3",
+    "附件": "audio/w/w_c9a6ee90f5.mp3",
+    "付款周期": "audio/w/w_97cbf01909.mp3",
+    "月结": "audio/w/w_3eaeab7f94.mp3",
+    "做不到": "audio/w/w_209acdb13e.mp3",
+    "售后服务": "audio/w/w_d9a9d887df.mp3",
+    "酒量": "audio/w/w_525f7821eb.mp3",
+    "意思一下": "audio/w/w_f0d6913426.mp3",
+    "口味": "audio/w/w_fa22bf77a3.mp3",
+    "清淡": "audio/w/w_ee489f0330.mp3",
+    "破费": "audio/w/w_f70524772c.mp3",
+    "尽地主之谊": "audio/w/w_9353de666e.mp3",
+    "拉个群": "audio/w/w_1bbf472969.mp3",
+    "包裹": "audio/w/w_8df7c8a1f9.mp3",
+    "压坏了": "audio/w/w_cb74f21164.mp3",
+    "说好了": "audio/w/w_ed2cf5b953.mp3",
+    "费用": "audio/w/w_ecd76cb3d7.mp3",
+    "理解": "audio/w/w_ac8a4f561a.mp3",
+    "明确": "audio/w/w_1cbce09616.mp3",
+    "处理时间": "audio/w/w_be2572d31f.mp3",
+    "头发": "audio/w/w_d75cf77061.mp3",
+    "退掉": "audio/w/w_91441306c8.mp3",
+    "客服": "audio/w/w_e7dea7c405.mp3",
+    "联系方式": "audio/w/w_b5894313c2.mp3",
+    "主意": "audio/w/w_5414161bd7.mp3",
+    "按你说的": "audio/w/w_b5394b550e.mp3",
+    "可不是嘛": "audio/w/w_cd3262f621.mp3",
+    "早就": "audio/w/w_82b4285298.mp3",
+    "别急": "audio/w/w_7a74dfafb4.mp3",
+    "一步一步": "audio/w/w_e2416a8050.mp3",
+    "办法": "audio/w/w_e131ab6cdb.mp3",
+    "说真的": "audio/w/w_3d4ca3a59d.mp3",
+    "没底": "audio/w/w_23bcc1208c.mp3",
+    "好家伙": "audio/w/w_7cea5a5707.mp3",
+    "效率": "audio/w/w_3256142c22.mp3",
+    "水电燃气费": "audio/w/w_7a04b80da4.mp3",
+    "民用": "audio/w/w_a89d83c9dd.mp3",
+    "商用": "audio/w/w_b6a132ba4d.mp3",
+    "退租": "audio/w/w_90bcf435b4.mp3",
+    "违约金": "audio/w/w_695afd9de8.mp3",
+    "物业": "audio/w/w_711d0aefeb.mp3",
+    "门锁": "audio/w/w_2e6722a15c.mp3",
+    "打不开": "audio/w/w_39285ee83f.mp3",
+    "宽带": "audio/w/w_c4f22f51f1.mp3",
+    "原本": "audio/w/w_338b044cdf.mp3",
+    "家具": "audio/w/w_600ef49031.mp3",
+    "家电": "audio/w/w_58b056bd92.mp3",
+    "清单": "audio/w/w_8d9a495b7d.mp3",
+    "核对": "audio/w/w_05b6e3359a.mp3"
   },
   "samples": {
     "f": "audio/f/sample.mp3",
