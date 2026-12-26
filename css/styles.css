@@ -2992,3 +2992,11 @@ kbd {
 .is-playing { background: var(--jade) !important; color: #fff !important; }
 button.dwp-word-chip { cursor: pointer; font: inherit; min-height: 36px; }
 @media (min-width: 1024px) { .toast { top: 18px; } }
+
+/* Short home v9 */
+.quick-start-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.quick-start-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 6px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); min-height: 96px; }
+.quick-start-card:active { transform: scale(0.97); }
+.qs-icon { font-size: 1.5rem; }
+.qs-title { font-weight: 800; font-size: 0.92rem; }
+.qs-sub { font-size: 0.72rem; color: var(--text-3); text-align: center; }

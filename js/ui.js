@@ -465,8 +465,26 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
       `
       }
 
-      <!-- 3. Chapter Exploration -->
-      ${renderChapterExplorerSection({ searchQuery, activeLevel, activeCategory, compactHome: true })}
+      <!-- 3. Quick Start (chapter exploration lives in the 챕터 tab) -->
+      <section class="quick-start-section">
+        <div class="quick-start-grid">
+          <button class="quick-start-card" data-nav="chapters">
+            <span class="qs-icon">🏮</span>
+            <span class="qs-title">상황별 챕터</span>
+            <span class="qs-sub">24챕터 · 365표현 · 검색</span>
+          </button>
+          <button class="quick-start-card" data-nav="review">
+            <span class="qs-icon">🗂️</span>
+            <span class="qs-title">복습</span>
+            <span class="qs-sub">저장·약점 ${store.getReviewIds().length}개</span>
+          </button>
+          <button class="quick-start-card" data-nav="today">
+            <span class="qs-icon">☀️</span>
+            <span class="qs-title">오늘 루틴</span>
+            <span class="qs-sub">표현 1 + 단어 5</span>
+          </button>
+        </div>
+      </section>
 
       <!-- 4. Learner Stats, Level & Badges (below routine & chapter exploration) -->
       <section class="stats-overview-section">
@@ -745,7 +763,7 @@ export function renderChapterStudioView(ctx) {
 
   const modes = [
     { id: 'read', icon: '📖', label: '읽기·표현' },
-    { id: 'listen', icon: '🎧', label: '듣기·퍼즐' },
+    { id: 'listen', icon: '🎧', label: '듣기·퀴즈' },
     { id: 'speak', icon: '🎙️', label: '말하기' },
     { id: 'dialogue', icon: '💬', label: '실전 대화' }
   ];
@@ -842,7 +860,7 @@ export function renderChapterStudioView(ctx) {
             ← 이전
           </button>
           <button class="btn ${mastered ? 'btn-jade' : 'btn-soft'} thumb-master-btn" data-action="toggle-mastered" data-id="${phrase.id}">
-            ${mastered ? '✓ 마스터' : '○ 마스터'}
+            ${mastered ? '✓ 외웠어요' : '○ 외웠어요'}
           </button>
           <button class="btn btn-primary thumb-nav-btn" data-action="next-phrase" ${phraseIndex === chapter.phrases.length - 1 ? 'disabled' : ''}>
             다음 →
@@ -894,7 +912,7 @@ function renderReadMode({ phrase, mastered, bookmarked, rate, speaker, toneColor
             ${bookmarked ? '★ 저장됨' : '☆ 저장'}
           </button>
           <button class="icon-pill ${mastered ? 'active-done' : ''}" data-action="toggle-mastered" data-id="${phrase.id}">
-            ${mastered ? '✓ 마스터' : '○ 완료 (+15XP)'}
+            ${mastered ? '✓ 외웠어요' : '○ 외웠어요 (+15XP)'}
           </button>
         </div>
       </div>
