@@ -1,10 +1,10 @@
-const CACHE_NAME = 'street-chinese-v10';
+const CACHE_NAME = 'street-chinese-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css?v=10',
-  './js/app.js?v=10',
+  './css/styles.css?v=11',
+  './js/app.js?v=11',
   './js/speech.js',
   './js/storage.js',
   './js/ui.js',
@@ -13,9 +13,9 @@ const CORE_ASSETS = [
   './js/data/chapters-intermediate.js',
   './js/data/chapters-advanced.js',
   './js/data/audio-manifest.js',
-  './icons/icon.svg?v=10',
-  './icons/icon-192.png?v=10',
-  './icons/icon-512.png?v=10'
+  './icons/icon.svg?v=11',
+  './icons/icon-192.png?v=11',
+  './icons/icon-512.png?v=11'
 ];
 
 self.addEventListener('install', (event) => {

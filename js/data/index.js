@@ -85,8 +85,13 @@ function deterministicShuffle(list, seed) {
   return arr;
 }
 
-// 365-day deterministic permutation across all chapters & levels (no repeats across a year)
-export const DAILY_PHRASE_POOL = deterministicShuffle(ALL_PHRASES, 20260365);
+// Daily expression progresses beginner -> intermediate -> advanced across the year
+// (days 1-128 beginner, 129-248 intermediate, 249-365 advanced; shuffled within level)
+export const DAILY_PHRASE_POOL = [
+  ...deterministicShuffle(ALL_PHRASES.filter((p) => p.level === 'beginner'), 20260101),
+  ...deterministicShuffle(ALL_PHRASES.filter((p) => p.level === 'intermediate'), 20260202),
+  ...deterministicShuffle(ALL_PHRASES.filter((p) => p.level === 'advanced'), 20260303)
+];
 
 // Unique token pool for Today's 5 Words: prioritize tokens with native word MP3 audio
 function buildDailyWordPool() {
@@ -189,7 +194,7 @@ export const BENCHMARK_IMPROVEMENTS = [
     icon: '☀️',
     title: '매일 3분 루틴: 365일 데일리 표현 1개 + 오늘 단어 5개',
     pain: '학습량이 많으면 무엇부터 시작해야 할지 막막해 매일 꾸준히 열기 어렵습니다.',
-    fix: '1년 365일 겹치지 않는 오늘의 표현 1개와 원어민 MP3 우선 오늘의 단어 5개를 홈 최상단에 배치해, 앱을 열고 2탭 이내에 하루 루틴을 끝낼 수 있게 설계했습니다.'
+    fix: '초급→중급→고급 순으로 1년 365일 겹치지 않는 오늘의 표현 1개와 원어민 MP3 우선 오늘의 단어 5개를 홈 최상단에 배치해, 앱을 열고 2탭 이내에 하루 루틴을 끝낼 수 있게 설계했습니다.'
   },
   {
     icon: '🎯',
