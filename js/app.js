@@ -144,8 +144,25 @@ class StreetChineseApp {
       'serviceWorker' in navigator &&
       (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
     ) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        this.swRegistration = reg;
+        reg.update().catch(() => {});
+      }).catch(() => {});
+      // When a new version takes control, reload once so the update applies immediately
+      let reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
     }
+    // Installed PWA has no reload button: on resume, check for updates and refresh the day
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      this.swRegistration?.update().catch(() => {});
+      store.syncDate();
+      this.render();
+    });
   }
 
   applyTheme() {
@@ -1395,6 +1412,10 @@ class StreetChineseApp {
         this.render();
         break;
       }
+      case 'reload-app':
+        this.showToast('최신 버전으로 새로고침합니다…');
+        setTimeout(() => window.location.reload(), 300);
+        break;
       case 'trigger-pwa-install':
         this.triggerPwaInstall();
         break;

@@ -1835,7 +1835,10 @@ export function renderSettingsView({ canInstallPwa }) {
       <section class="panel-card">
         <div class="panel-header">
           <h3 class="panel-title">📲 아이폰 · 안드로이드 · PC 앱 설치 가이드</h3>
-          ${canInstallPwa ? `<button class="btn btn-primary btn-sm" data-action="trigger-pwa-install">지금 설치</button>` : ''}
+          <span>
+            <button class="btn btn-soft btn-sm" data-action="reload-app">🔄 새로고침</button>
+            ${canInstallPwa ? `<button class="btn btn-primary btn-sm" data-action="trigger-pwa-install">지금 설치</button>` : ''}
+          </span>
         </div>
         <div class="platform-grid">
           <div class="platform-box">
