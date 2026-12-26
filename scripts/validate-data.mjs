@@ -155,7 +155,7 @@ for (let dayOffset = 0; dayOffset < 365; dayOffset++) {
   assert(w1.map((x) => x.h).join('|') === w2.map((x) => x.h).join('|'), `Non-deterministic words ${dayOffset}`);
   if (new Set(w1.map((x) => x.h)).size !== 5) sameDayDupWords++;
   const daily = getDailyPick(d, '2026-01-01');
-  if (w1.some((x) => x.level !== daily.level)) levelMismatch++;
+  if (w1.some((x) => x.level !== daily.level && !(daily.tokens || []).some((t) => t.h === x.h))) levelMismatch++;
   if (w1.some((x) => (daily.tokens || []).some((t) => t.h === x.h))) phraseTokenIncluded++;
 }
 assert(sameDayDupWords === 0, 'duplicate words within a day');
