@@ -1,4 +1,5 @@
-import { CHAPTERS, getChapterById, getPhraseById, getDailyWords, getDateKey } from './data/index.js';
+import { CHAPTERS, getChapterById, getPhraseById, getDailyWords, getDailyPick, getDateKey } from './data/index.js';
+import { AUDIO_MANIFEST } from './data/audio-manifest.js';
 import { store } from './storage.js';
 import {
   speakMandarin,
@@ -127,6 +128,7 @@ class StreetChineseApp {
     this.bindGlobalEvents();
     this.detectAsrBackend();
     this.render();
+    this.prefetchDailyAudio();
   }
 
   async detectAsrBackend() {
@@ -400,7 +402,28 @@ class StreetChineseApp {
     }
   }
 
+  prefetchDailyAudio() {
+    // Cache today's routine audio so it plays offline later (6 small MP3s)
+    setTimeout(() => {
+      try {
+        if (!navigator.onLine) return;
+        const sp = store.getSetting('speaker') || 'f';
+        const urls = [];
+        const daily = getDailyPick();
+        const dp = AUDIO_MANIFEST.phrases[daily.id];
+        if (dp) urls.push(dp[sp] || dp.f);
+        for (const w of getDailyWords()) {
+          const u = AUDIO_MANIFEST.tokens[w.h];
+          if (u) urls.push(u);
+        }
+        urls.forEach((u) => fetch(u).catch(() => {}));
+      } catch { /* prefetch is best-effort */ }
+    }, 1500);
+  }
+
   render() {
+    const sameRoute = this._lastRenderedRoute === this.route;
+    const prevScrollY = sameRoute ? window.scrollY : 0;
     this.updateChrome();
     const main = document.getElementById('main-content');
     if (!main) return;
@@ -439,6 +462,8 @@ class StreetChineseApp {
     } else if (this.route === 'settings') {
       main.innerHTML = renderSettingsView({ canInstallPwa: Boolean(this.deferredInstallPrompt) });
     }
+    this._lastRenderedRoute = this.route;
+    if (sameRoute && prevScrollY > 0) window.scrollTo(0, prevScrollY);
   }
 
   openWordModal(tokenIdx) {

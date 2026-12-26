@@ -115,7 +115,7 @@ button {
   z-index: 40;
   height: calc(var(--header-h) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) 14px 0;
-  background: rgba(250, 247, 242, 0.97);
+  background: var(--bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -125,7 +125,7 @@ button {
 }
 
 [data-theme="dark"] .mobile-header {
-  background: rgba(20, 18, 16, 0.97);
+  background: var(--bg);
 }
 
 .header-title-wrap {
@@ -2977,3 +2977,18 @@ kbd {
 [hidden] { display: none !important; }
 .is-playing { outline: 3px solid var(--jade); outline-offset: 2px; filter: brightness(1.08); }
 .app-loading { padding: 48px 20px; text-align: center; color: var(--text-3); font-weight: 700; }
+
+/* UX audit fixes v8 */
+.toast { top: calc(var(--header-h) + env(safe-area-inset-top) + 10px); bottom: auto; white-space: normal; text-align: center; line-height: 1.35; transform: translateX(-50%) translateY(-16px); }
+.toast.show { transform: translateX(-50%) translateY(0); }
+.hanzi-tok { display: inline-block; }
+.search-input, .manual-input, .select-input { font-size: 16px; }
+.chip { min-height: 42px; display: inline-flex; align-items: center; }
+.search-clear { width: 36px; height: 36px; top: 50%; transform: translateY(-50%); }
+.switch-btn { width: 56px; height: 34px; }
+.switch-btn span { width: 26px; height: 26px; }
+.switch-btn.on span { transform: translateX(22px); }
+.btn { word-break: keep-all; }
+.is-playing { background: var(--jade) !important; color: #fff !important; }
+button.dwp-word-chip { cursor: pointer; font: inherit; min-height: 36px; }
+@media (min-width: 1024px) { .toast { top: 18px; } }

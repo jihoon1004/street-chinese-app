@@ -203,7 +203,7 @@ function renderChapterExplorerSection({
             type="search"
             id="chapter-search-input"
             class="search-input"
-            placeholder="상황·키워드 검색 (예: 예약, 환불, 카페, 병원, 주식, 공항, 호텔)"
+            placeholder="검색 (예: 예약, 카페, 병원)"
             value="${escapeHtml(searchQuery)}"
             autocomplete="off"
           />
@@ -255,6 +255,8 @@ function renderChapterExplorerSection({
             <h2 class="section-title">${
               compactHome && !isFiltered
                 ? '생활 고빈도 추천 챕터'
+                : isFiltered
+                ? `검색·필터 결과 챕터 (${filteredChapters.length})`
                 : activeLevel === 'all'
                 ? `생활 고빈도 상황별 챕터 (${totalChapters})`
                 : `${activeLevelObj.emoji} ${activeLevelObj.label} 챕터`
@@ -410,7 +412,7 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
               ${dailyWords
                 .map((w) => {
                   const done = routine.wordsDone.includes(w.h);
-                  return `<span class="dwp-word-chip ${done ? 'done' : ''}">${done ? '✓ ' : ''}${escapeHtml(w.h)}</span>`;
+                  return `<button type="button" class="dwp-word-chip ${done ? 'done' : ''}" data-action="speak-token" data-token="${escapeHtml(w.h)}" aria-label="${escapeHtml(w.h)} 듣기">${done ? '✓ ' : '🔊 '}${escapeHtml(w.h)}</button>`;
                 })
                 .join('')}
             </div>

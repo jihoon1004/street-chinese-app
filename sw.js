@@ -1,10 +1,10 @@
-const CACHE_NAME = 'street-chinese-v7';
+const CACHE_NAME = 'street-chinese-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css?v=7',
-  './js/app.js?v=7',
+  './css/styles.css?v=8',
+  './js/app.js?v=8',
   './js/speech.js',
   './js/storage.js',
   './js/ui.js',
@@ -59,18 +59,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network-first for app shell/code so updates apply immediately; cache is offline fallback
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
