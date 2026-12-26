@@ -3009,3 +3009,5 @@ button.dwp-word-chip { cursor: pointer; font: inherit; min-height: 36px; }
 .srs-sub { font-size: 0.8rem; color: var(--text-3); }
 .srs-actions { display: flex; gap: 6px; flex-shrink: 0; }
 .srs-actions .btn { min-height: 40px; }
+
+.dwc-example { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.82rem; color: var(--text-3); }

@@ -166,6 +166,7 @@ class StreetChineseApp {
   }
 
   applyTheme() {
+    document.documentElement.style.fontSize = `${16 * (store.getSetting('fontScale') || 1)}px`;
     const theme = store.getSetting('theme');
     document.documentElement.setAttribute('data-theme', theme);
     const btn = document.getElementById('header-theme-btn');
@@ -1435,6 +1436,34 @@ class StreetChineseApp {
         store.updateSetting('theme', next);
         this.applyTheme();
         this.render();
+        break;
+      }
+      case 'set-font-scale':
+        store.updateSetting('fontScale', Number(el.dataset.scale) || 1);
+        this.applyTheme();
+        this.render();
+        break;
+      case 'download-chapter-audio': {
+        const ch = getChapterById(el.dataset.chapter);
+        const sp = store.getSetting('speaker') || 'f';
+        const urls = new Set();
+        for (const ph of ch.phrases) {
+          const a = AUDIO_MANIFEST.phrases[ph.id];
+          if (a) { urls.add(a[sp] || a.f); urls.add(a[sp === 'f' ? 'm' : 'f']); }
+          for (const t of ph.tokens || []) { const u = AUDIO_MANIFEST.tokens[t.h]; if (u) urls.add(u); }
+        }
+        Object.entries(AUDIO_MANIFEST.dialogues).forEach(([k, u]) => { if (k.startsWith(ch.id + '_')) urls.add(u); });
+        const list = [...urls];
+        this.showToast(`오프라인 음성 ${list.length}개를 받는 중…`);
+        (async () => {
+          let ok = 0;
+          for (let i = 0; i < list.length; i += 6) {
+            const batch = list.slice(i, i + 6);
+            const res = await Promise.allSettled(batch.map((u) => fetch(u)));
+            ok += res.filter((r) => r.status === 'fulfilled' && r.value.ok).length;
+          }
+          this.showToast(`오프라인 음성 ${ok}/${list.length}개 저장 완료 ⬇️`);
+        })();
         break;
       }
       case 'export-data': {

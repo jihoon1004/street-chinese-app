@@ -48,7 +48,8 @@ const DEFAULT_STATE = {
     toneColors: true,
     showKoPron: true,
     theme: 'light',
-    maskMode: 'all'
+    maskMode: 'all',
+    fontScale: 1
   }
 };
 

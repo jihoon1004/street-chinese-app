@@ -688,6 +688,7 @@ export function renderTodayView({ wordMask = 'all', revealedWords = [] }) {
                       </button>
                     </div>
                   </div>
+                  <div class="dwc-example">예문 <span class="zh-inline">${escapeHtml(w.phraseHanzi)}</span>${hideMeaning ? '' : ` · ${escapeHtml(w.phraseMeaning)}`}</div>
                 </article>
               `;
             })
@@ -796,6 +797,7 @@ export function renderChapterStudioView(ctx) {
           </div>
         </div>
         <div class="studio-gamify-pills">
+          <button class="btn btn-soft btn-sm" data-action="download-chapter-audio" data-chapter="${chapter.id}">⬇️ 오프라인 음성</button>
           <span class="pill pill-accent">⚡ ${store.state.xp} XP</span>
           ${combo >= 2 ? `<span class="pill pill-gold combo-pop">🔥 ${combo}콤보</span>` : ''}
         </div>
@@ -1853,6 +1855,15 @@ export function renderSettingsView({ canInstallPwa }) {
           <button class="switch-btn ${showKoPron ? 'on' : ''}" data-action="toggle-setting" data-key="showKoPron" aria-pressed="${showKoPron}">
             <span></span>
           </button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">글자 크기</div>
+            <div class="setting-desc">병음·뜻 글자가 작게 느껴지면 크게 키우세요</div>
+          </div>
+          <div class="mask-segmented" role="group" aria-label="글자 크기">
+            ${[[1,'보통'],[1.15,'크게'],[1.3,'아주 크게']].map(([v,label]) => `<button class="seg-btn ${(store.getSetting('fontScale') || 1) === v ? 'active' : ''}" data-action="set-font-scale" data-scale="${v}">${label}</button>`).join('')}
+          </div>
         </div>
         <div class="setting-row">
           <div>
