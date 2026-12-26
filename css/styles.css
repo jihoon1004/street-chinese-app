@@ -115,7 +115,7 @@ button {
   z-index: 40;
   height: calc(var(--header-h) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) 14px 0;
-  background: rgba(250, 247, 242, 0.88);
+  background: rgba(250, 247, 242, 0.97);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -125,7 +125,7 @@ button {
 }
 
 [data-theme="dark"] .mobile-header {
-  background: rgba(20, 18, 16, 0.88);
+  background: rgba(20, 18, 16, 0.97);
 }
 
 .header-title-wrap {
@@ -2972,3 +2972,8 @@ kbd {
     grid-column: 1 / -1;
   }
 }
+
+/* Playtest fixes v6.1: hidden must win over component display, playing feedback */
+[hidden] { display: none !important; }
+.is-playing { outline: 3px solid var(--jade); outline-offset: 2px; filter: brightness(1.08); }
+.app-loading { padding: 48px 20px; text-align: center; color: var(--text-3); font-weight: 700; }

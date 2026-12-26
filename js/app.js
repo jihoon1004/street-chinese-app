@@ -236,14 +236,18 @@ class StreetChineseApp {
     return ch.phrases[this.phraseIndex] || ch.phrases[0];
   }
 
-  playAudio(params) {
+  playAudio(params, btnEl = null) {
     const rate = params.rate || store.getSetting('rate');
     const speaker = params.speaker || store.getSetting('speaker');
+    const clearPlaying = () => btnEl?.classList?.remove('is-playing');
+    btnEl?.classList?.add('is-playing');
     speakMandarin(params, {
       rate,
       speaker,
-      onError: (err) => this.showToast(err)
+      onEnd: clearPlaying,
+      onError: (err) => { clearPlaying(); this.showToast(err); }
     });
+    if (btnEl) setTimeout(clearPlaying, 4000);
   }
 
   navigate(route, opts = {}) {
@@ -1040,7 +1044,7 @@ class StreetChineseApp {
           phraseId: id,
           text: p?.hanzi,
           rate: el.dataset.rate ? Number(el.dataset.rate) : undefined
-        });
+        }, el);
         break;
       }
       case 'open-today-words':
@@ -1099,7 +1103,7 @@ class StreetChineseApp {
           tokenText: el.dataset.token,
           text: el.dataset.token,
           rate: el.dataset.rate ? Number(el.dataset.rate) : 0.9
-        });
+        }, el);
         break;
       case 'speak-current': {
         const p = this.getCurrentPhrase();
