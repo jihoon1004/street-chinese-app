@@ -33,6 +33,7 @@ const DEFAULT_STATE = {
   unlockedBadges: [],
   dailyLog: {}, // { 'YYYY-MM-DD': xp }
   dailyRoutine: {}, // { 'YYYY-MM-DD': { phraseDone, phraseId, phraseXpClaimed, wordsDone, wordsXpClaimed } }
+  dailyStartDate: null, // first-use date; daily expression starts at beginner from here
   lastStudy: null, // { chapterId, phraseIndex, mode, updatedAt }
   streak: {
     count: 1,
@@ -59,7 +60,15 @@ function getDateStr(offsetDays = 0) {
 class StorageStore {
   constructor() {
     this.state = this.load();
+    if (!this.state.dailyStartDate) {
+      this.state.dailyStartDate = getDateStr(0);
+      this.save();
+    }
     this.syncDate();
+  }
+
+  getDailyStartDate() {
+    return this.state.dailyStartDate || getDateStr(0);
   }
 
   load() {
@@ -484,6 +493,7 @@ class StorageStore {
   resetAll() {
     const theme = this.state.settings.theme;
     this.state = structuredClone(DEFAULT_STATE);
+    this.state.dailyStartDate = getDateStr(0);
     this.state.settings.theme = theme;
     this.syncDate();
     this.save();

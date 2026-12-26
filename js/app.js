@@ -409,7 +409,7 @@ class StreetChineseApp {
         if (!navigator.onLine) return;
         const sp = store.getSetting('speaker') || 'f';
         const urls = [];
-        const daily = getDailyPick();
+        const daily = getDailyPick(new Date(), store.getDailyStartDate());
         const dp = AUDIO_MANIFEST.phrases[daily.id];
         if (dp) urls.push(dp[sp] || dp.f);
         for (const w of getDailyWords()) {

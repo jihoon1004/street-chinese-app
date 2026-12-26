@@ -6,6 +6,7 @@ import {
   BENCHMARK_IMPROVEMENTS,
   DAILY_WORD_POOL,
   getDailyPick,
+  getDailyIndex,
   getDailyWords,
   getDateKey,
   formatKoreanDate,
@@ -324,8 +325,8 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
   const now = new Date();
   const todayKey = getDateKey(now);
   const dateLabel = formatKoreanDate(now);
-  const dayOfYear = getDayOfYear(now);
-  const daily = getDailyPick(now);
+  const dailyIndex = getDailyIndex(now, store.getDailyStartDate());
+  const daily = getDailyPick(now, store.getDailyStartDate());
   const dailyWords = getDailyWords(now, 5);
   const routine = store.getDailyRoutine(todayKey);
   const wordsDoneCount = dailyWords.filter((w) => routine.wordsDone.includes(w.h)).length;
@@ -357,7 +358,7 @@ export function renderHomeView({ searchQuery = '', activeLevel = 'all', activeCa
       <section class="routine-shell">
         <div class="routine-head">
           <div>
-            <div class="routine-date-line">📅 ${escapeHtml(dateLabel)} · <strong>Day ${Math.min(dayOfYear, 365)}/365</strong></div>
+            <div class="routine-date-line">📅 ${escapeHtml(dateLabel)} · <strong>Day ${dailyIndex + 1}/365</strong></div>
             <h2 class="routine-heading">☀️ 오늘 루틴</h2>
           </div>
           <span class="pill ${routineComplete ? 'pill-jade' : 'pill-accent'}">
@@ -570,8 +571,8 @@ export function renderTodayView({ wordMask = 'all', revealedWords = [] }) {
   const now = new Date();
   const todayKey = getDateKey(now);
   const dateLabel = formatKoreanDate(now);
-  const dayOfYear = getDayOfYear(now);
-  const daily = getDailyPick(now);
+  const dailyIndex = getDailyIndex(now, store.getDailyStartDate());
+  const daily = getDailyPick(now, store.getDailyStartDate());
   const dailyWords = getDailyWords(now, 5);
   const routine = store.getDailyRoutine(todayKey);
   const toneColors = store.getSetting('toneColors');
@@ -590,7 +591,7 @@ export function renderTodayView({ wordMask = 'all', revealedWords = [] }) {
       <section class="today-banner">
         <div class="routine-head">
           <div>
-            <div class="routine-date-line">📅 ${escapeHtml(dateLabel)} · <strong>Day ${Math.min(dayOfYear, 365)}/365</strong></div>
+            <div class="routine-date-line">📅 ${escapeHtml(dateLabel)} · <strong>Day ${dailyIndex + 1}/365</strong></div>
             <h2 class="routine-heading">☀️ 오늘의 짧은 루틴 (표현 1 + 단어 5)</h2>
           </div>
           <span class="pill ${totalDone >= 6 ? 'pill-jade' : 'pill-accent'}">
@@ -697,7 +698,7 @@ export function renderTodayView({ wordMask = 'all', revealedWords = [] }) {
       <!-- Today's Expression (1 per day, 365 unique) -->
       <section class="hero-card daily-card ${routine.phraseDone ? 'card-done' : ''}" id="daily-expression-section">
         <div class="daily-top">
-          <span class="pill pill-accent">☀️ 오늘의 표현 (365일 #${Math.min(dayOfYear, 365)})</span>
+          <span class="pill pill-accent">☀️ 오늘의 표현 (Day ${dailyIndex + 1}/365)</span>
           <div class="daily-tags">
             ${renderLevelBadge(daily.level, daily.levelLabel)}
             <span class="daily-chapter-tag">${daily.chapterEmoji} ${escapeHtml(daily.chapterTitle)}</span>

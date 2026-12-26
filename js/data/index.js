@@ -162,11 +162,23 @@ export function getPhraseById(id) {
   return ALL_PHRASES.find((p) => p.id === id) || null;
 }
 
-// Maps day-of-year (1..365, safely wrapping day 366 on leap years) 1-to-1 across all 365 expressions
-export function getDailyPick(date = new Date()) {
-  const dayOfYear = getDayOfYear(date);
-  const idx = (dayOfYear - 1) % DAILY_PHRASE_POOL.length;
-  return DAILY_PHRASE_POOL[idx];
+// Daily sequence starts at beginner on the user's first day (startKey 'YYYY-MM-DD'),
+// then progresses beginner -> intermediate -> advanced over 365 days, then repeats.
+export function getDailyIndex(date = new Date(), startKey = null) {
+  const len = DAILY_PHRASE_POOL.length;
+  if (startKey) {
+    const [y, m, d] = startKey.split('-').map(Number);
+    if (y && m && d) {
+      const startEpoch = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+      const diff = getEpochDay(date) - startEpoch;
+      return ((diff % len) + len) % len;
+    }
+  }
+  return (getDayOfYear(date) - 1) % len;
+}
+
+export function getDailyPick(date = new Date(), startKey = null) {
+  return DAILY_PHRASE_POOL[getDailyIndex(date, startKey)];
 }
 
 // Deterministic 5 daily words from DAILY_WORD_POOL with zero repeats until the pool completes a full cycle
