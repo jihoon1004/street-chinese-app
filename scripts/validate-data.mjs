@@ -183,7 +183,7 @@ const summary = {
   dailyWordPoolSize: poolSize,
   dailyWordPoolMp3Backed: mp3BackedCount,
   dailyWordLevelLinked: true,
-  dailyWordUniqueOverCycle: seenWords.size,
+  dailyWordPhraseTokenDays: phraseTokenIncluded,
   dailyWordOverlapDuringCycle: wordOverlapDuringCycle,
   dailyWordFullCoverageInDays: `${fullCoverageSet.size}/${poolSize} in ${coverageDays} days`,
   sameDayDupWords
